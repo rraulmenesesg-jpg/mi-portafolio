@@ -158,3 +158,11 @@ img { max-width: 100%; height: auto; }
   .calculadora .teclado { gap: 6px; padding: 10px; }
   .calculadora .teclado button { min-height: 50px; }
 }
+
+.bg-secondary { color: var(--demo-text) !important; background: var(--demo-panel-2) !important; }
+.form-container input, .contenedor input:not([type="checkbox"]), .contenedor textarea,
+.seccion input, .seccion select, .form-container select {
+  display: block;
+  width: 100%;
+  margin: 9px 0 16px;
+}
