@@ -103,3 +103,58 @@ img { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Ajustes específicos de calculadoras y elementos interactivos */
+.calculadora {
+  width: min(100%, 470px);
+  margin: 112px auto 35px;
+  padding: 0 0 16px;
+  overflow: hidden;
+}
+.calculadora .p-3.bg-primary {
+  color: #fff !important;
+  background: linear-gradient(100deg, #1d4fa3, #3b82f6) !important;
+}
+.calculadora .historial {
+  min-height: 42px;
+  padding: 12px 18px 4px;
+  color: #8296b4 !important;
+  background: #0b1422 !important;
+  text-align: right;
+}
+.calculadora input.pantalla {
+  display: block;
+  width: calc(100% - 28px);
+  min-height: 76px;
+  margin: 0 14px 12px;
+  padding: 14px;
+  color: #9cc2ff !important;
+  background: #0b1422 !important;
+  text-align: right;
+  font-size: 2rem;
+}
+.calculadora .teclado {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  padding: 12px 14px;
+}
+.calculadora .teclado button {
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px;
+  color: #e8edf5 !important;
+  border: 1px solid rgba(148,174,211,.18) !important;
+  border-radius: 11px !important;
+  background: #1a2940 !important;
+  font-size: 1.05rem;
+}
+.calculadora .teclado button.btn-funcion { background: #26364e !important; color: #b9d4ff !important; }
+.calculadora .teclado button.btn-operador { background: rgba(59,130,246,.2) !important; color: #9cc2ff !important; }
+.calculadora .teclado button.btn-igual { background: #287b48 !important; color: #fff !important; }
+.calculadora .teclado button:hover { border-color: rgba(105,165,255,.55) !important; }
+@media (max-width: 520px) {
+  .calculadora { margin-top: 100px; }
+  .calculadora .teclado { gap: 6px; padding: 10px; }
+  .calculadora .teclado button { min-height: 50px; }
+}
