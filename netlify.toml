@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "https://raul-meneses.netlify.app/*"
+  to = "https://raulmenesesdev.com/"
+  status = 301
+  force = true
