@@ -10,31 +10,55 @@ import Footer from '../components/Footer.astro';
   noindex={true}
 >
   <Navbar />
-  <main>
-    <section class="hero-section">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> ERROR 404 / RUTA NO ENCONTRADA</p>
-          <h1>Esta página no<br /><span class="gradient-text">está disponible.</span></h1>
-          <p class="hero-description">
-            Es posible que el enlace haya cambiado, tenga un error al escribirse o el recurso haya
-            sido reubicado.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="/">
-              Volver al inicio <i class="bi bi-house-door ms-2"></i>
-            </a>
-            <a class="btn btn-outline-light btn-lg" href="/Proyectos/masproyectos">
-              Ver más proyectos <i class="bi bi-folder2-open ms-2"></i>
-            </a>
-            <a class="btn btn-outline-light btn-lg" href="/#contacto">
-              Contactar <i class="bi bi-arrow-up-right ms-2"></i>
-            </a>
-          </div>
-        </div>
+  <main class="error-scene">
+    <div class="scene-shell">
+      <p class="error-code">Error 404</p>
+      <h1>Esta página no está disponible.</h1>
+      <p class="error-copy">
+        Es posible que el enlace haya cambiado, tenga un error al escribirse o el recurso haya sido
+        reubicado.
+      </p>
+      <div class="error-actions">
+        <a class="btn-cobalt" href="/">Volver al inicio</a>
+        <a class="btn-ink-outline" href="/Proyectos/masproyectos">Ver prácticas</a>
+        <a class="btn-link-plain" href="/#contacto">Contactar</a>
       </div>
-    </section>
+    </div>
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .error-scene {
+    min-height: calc(100vh - 96px);
+    display: flex;
+    align-items: center;
+    padding: 130px 0 80px;
+    background: var(--c-dark);
+  }
+
+  .error-code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--c-on-dark);
+    margin: 0 0 12px;
+  }
+
+  .error-scene h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    margin: 0 0 16px;
+  }
+
+  .error-copy {
+    max-width: 52ch;
+    color: var(--c-muted);
+    margin: 0 0 28px;
+  }
+
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+</style>

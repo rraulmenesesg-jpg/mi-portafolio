@@ -13,145 +13,231 @@ import Footer from '../components/Footer.astro';
 >
   <Navbar />
   <main>
-    <div style="padding-top: 76px;">
-      <WebValue />
-    </div>
-
-    <section id="paquetes" class="section-shell skills-section">
-      <div class="container section-container">
-        <div class="text-center mb-5">
-          <span class="badge bg-success px-4 py-2 mb-3 fs-6">PROMOCIÓN ESPECIAL 2026</span>
-          <h1 class="display-5 fw-bold mb-3">Paquetes Todo Incluido</h1>
-          <p class="section-copy mx-auto">
-            30% de descuento en desarrollo + 20% en servidor • ¡Inicia hoy tu presencia digital!
+    <section class="pricing-scene">
+      <div class="scene-shell">
+        <div class="pricing-head">
+          <h1>Paquetes y alcances</h1>
+          <p>
+            Costos claros bajo contrato y sin rentas ocultas de servidor en la etapa inicial. Elige
+            el nivel que se ajusta a la operación de tu negocio.
           </p>
         </div>
 
-        <div class="row g-4 justify-content-center projects-grid">
-          <div class="col-md-6 col-lg-4">
-            <article class="card h-100 shadow-lg border-0 overflow-hidden modern-card">
-              <div class="card-body p-4 d-flex flex-column">
-                <span class="badge bg-primary mb-3 align-self-start">BÁSICO</span>
-                <h2 class="h5 fw-bold">Combo Presencia Básica</h2>
-                <p class="text-muted small flex-grow-1">
-                  (SITIO WEB) Ideal para ser encontrado en Google y recibir mensajes por WhatsApp o
-                  Correo Electrónico.
-                </p>
-                <div class="mb-3">
-                  <span class="text-muted text-decoration-line-through d-block">$8,000</span>
-                  <span class="fs-3 fw-bold text-primary d-block">$5,600 + IVA</span>
-                  <small class="text-success">
-                    MXN • bajo hito de contrato, sin costo de servidor o hosting
-                  </small>
-                </div>
-                <a
-                  href="https://wa.me/5215525148761"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary w-100"
-                >
-                  Elegir este paquete
-                </a>
-              </div>
-            </article>
-          </div>
+        <div class="pricing-grid">
+          <article class="pricing-slab">
+            <div class="pricing-slab-top">
+              <span class="pricing-tier">Básico</span>
+              <h2>Presencia Comercial</h2>
+              <p>
+                Sitio web para aparecer en búsquedas de Google y recibir prospectos por WhatsApp,
+                correo o formulario.
+              </p>
+            </div>
+            <div class="pricing-figure">
+              <span class="pricing-old">$8,000</span>
+              <strong>$5,600 + IVA</strong>
+              <small>MXN · pago por hitos</small>
+            </div>
+            <a
+              href="https://wa.me/5215525148761"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ink-outline w-100"
+            >
+              Solicitar paquete
+            </a>
+          </article>
 
-          <div class="col-md-6 col-lg-4">
-            <article class="card h-100 shadow-lg border-0 overflow-hidden modern-card position-relative">
-              <div class="position-absolute top-0 end-0 bg-warning text-dark px-3 py-1 fw-bold small">
-                MÁS POPULAR
-              </div>
-              <div class="card-body p-4 d-flex flex-column">
-                <span class="badge bg-success mb-3 align-self-start">RECOMENDADO</span>
-                <h2 class="h5 fw-bold">Combo Gestión de Clientes</h2>
-                <p class="text-muted small flex-grow-1">
-                  Incluye sistema (APP o WEB) para 2 o más usuarios de tu organización para su
-                  gestión.
-                </p>
-                <div class="mb-3">
-                  <span class="text-muted text-decoration-line-through d-block">$10,700</span>
-                  <span class="fs-3 fw-bold text-success d-block">$10,300</span>
-                  <small class="text-success">
-                    MXN • bajo hito de contrato, sin costo de servidor o hosting
-                  </small>
-                </div>
-                <a
-                  href="https://wa.me/5215525148761"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-success w-100"
-                >
-                  Elegir este paquete
-                </a>
-              </div>
-            </article>
-          </div>
+          <article class="pricing-slab is-featured">
+            <div class="pricing-slab-top">
+              <span class="pricing-tier">Recomendado</span>
+              <h2>Gestión de Clientes</h2>
+              <p>
+                Aplicación web con base de datos y acceso para 2 o más usuarios de tu equipo para
+                administrar registros y seguimiento.
+              </p>
+            </div>
+            <div class="pricing-figure">
+              <span class="pricing-old">$10,700</span>
+              <strong>$10,300</strong>
+              <small>MXN · pago por hitos</small>
+            </div>
+            <a
+              href="https://wa.me/5215525148761"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-cobalt w-100"
+            >
+              Solicitar paquete
+            </a>
+          </article>
 
-          <div class="col-md-6 col-lg-4">
-            <article class="card h-100 shadow-lg border-0 overflow-hidden modern-card">
-              <div class="card-body p-4 d-flex flex-column">
-                <span class="badge bg-info mb-3 align-self-start">AVANZADO</span>
-                <h2 class="h5 fw-bold">Combo Empresarial Pro</h2>
-                <p class="text-muted small flex-grow-1">
-                  APP o WEB a medida de tu organización.
-                </p>
-                <div class="mb-3">
-                  <span class="text-muted text-decoration-line-through d-block">Desde $19,500</span>
-                  <span class="fs-3 fw-bold text-info d-block">Desde $15,500 + IVA</span>
-                  <small class="text-success">
-                    MXN • bajo hito de contrato, sin costo de servidor o hosting
-                  </small>
-                </div>
-                <a
-                  href="https://wa.me/5215525148761"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary w-100"
-                >
-                  Elegir este paquete
-                </a>
-              </div>
-            </article>
-          </div>
+          <article class="pricing-slab">
+            <div class="pricing-slab-top">
+              <span class="pricing-tier">A medida</span>
+              <h2>Empresarial</h2>
+              <p>
+                Sistema web o aplicación diseñada según tus reglas de negocio, roles de personal e
+                integraciones externas.
+              </p>
+            </div>
+            <div class="pricing-figure">
+              <span class="pricing-old">Desde $19,500</span>
+              <strong>Desde $15,500 + IVA</strong>
+              <small>MXN · según alcance</small>
+            </div>
+            <a
+              href="https://wa.me/5215525148761"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ink-outline w-100"
+            >
+              Cotizar alcance
+            </a>
+          </article>
         </div>
 
-        <div class="mt-5 pt-5 border-top border-secondary border-opacity-25">
-          <h3 class="fw-bold text-center mb-4">¿Qué incluye tu inversión?</h3>
-          <div class="row g-4 text-center">
-            <div class="col-md-4">
-              <div class="p-4">
-                <i class="bi bi-headset fs-1 text-primary mb-3" aria-hidden="true"></i>
-                <h4 class="h6 fw-bold">Soporte 3 meses GRATIS</h4>
-                <p class="text-muted small">
-                  Actualizaciones de seguridad y mantenimiento preventivo.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="p-4">
-                <i class="bi bi-cloud-check fs-1 text-primary mb-3" aria-hidden="true"></i>
-                <h4 class="h6 fw-bold">Servidor de prueba</h4>
-                <p class="text-muted small">
-                  Alojamiento en la fase de desarrollo para visualizaciones en la nube.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="p-4">
-                <i class="bi bi-patch-check fs-1 text-primary mb-3" aria-hidden="true"></i>
-                <h4 class="h6 fw-bold">Garantía de Calidad</h4>
-                <p class="text-muted small">
-                  Revisa mis proyectos anteriores →{' '}
-                  <a href="/#proyectos" class="text-primary">Ver Portafolio</a>
-                </p>
-              </div>
-            </div>
+        <dl class="included-list">
+          <div>
+            <dt>Soporte inicial incluido</dt>
+            <dd>3 meses de mantenimiento preventivo y corrección de fallos sin costo extra.</dd>
           </div>
-        </div>
+          <div>
+            <dt>Entorno de pruebas</dt>
+            <dd>Publicación temporal en la nube durante el desarrollo para que revises avances.</dd>
+          </div>
+          <div>
+            <dt>Código y propiedad</dt>
+            <dd>
+              Revisa entregas previas en{' '}
+              <a href="/#proyectos" class="btn-link-plain">proyectos seleccionados</a>.
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
 
+    <WebValue />
     <Contact />
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .pricing-scene {
+    background: var(--c-dark);
+    padding: 132px 0 72px;
+  }
+
+  .pricing-head {
+    max-width: 62ch;
+    margin-bottom: 40px;
+  }
+
+  .pricing-head h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+    margin: 0 0 12px;
+  }
+
+  .pricing-head p {
+    margin: 0;
+    color: var(--c-muted);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 48px;
+  }
+
+  .pricing-slab {
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-frame);
+    background: var(--c-surface);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .pricing-slab.is-featured {
+    border-color: var(--c-on-dark);
+    background: var(--c-surface-2);
+  }
+
+  .pricing-tier {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    color: var(--c-on-dark);
+    margin-bottom: 8px;
+  }
+
+  .pricing-slab h2 {
+    margin: 0 0 10px;
+    font-size: 1.45rem;
+  }
+
+  .pricing-slab p {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: 0.94rem;
+  }
+
+  .pricing-figure {
+    border-top: 1px solid var(--c-line);
+    padding-top: 16px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .pricing-old {
+    color: var(--c-muted);
+    text-decoration: line-through;
+    font-size: 0.88rem;
+  }
+
+  .pricing-figure strong {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--c-ink);
+  }
+
+  .pricing-figure small {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--c-muted);
+  }
+
+  .included-list {
+    margin: 0;
+    border-top: 1px solid var(--c-line);
+    border-bottom: 1px solid var(--c-line);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .included-list dt {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+  }
+
+  .included-list dd {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 991.98px) {
+    .pricing-grid,
+    .included-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

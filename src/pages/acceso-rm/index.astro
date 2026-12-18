@@ -1,0 +1,372 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAuthenticatedAdmin } from '../../lib/auth';
+import { listContactLeads, type ContactLead } from '../../lib/db';
+
+export const prerender = false;
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+const admin = await getAuthenticatedAdmin(Astro.cookies);
+let leads: ContactLead[] = [];
+let loadError: string | null = null;
+
+if (admin) {
+  try {
+    leads = await listContactLeads(200);
+  } catch (err) {
+    console.error('[Panel /acceso-rm] Error cargando mensajes:', err);
+    loadError = 'No se pudieron cargar los mensajes desde Neon Postgres.';
+  }
+}
+
+const unreadCount = leads.filter((l) => !l.leido).length;
+const withFileCount = leads.filter((l) => Boolean(l.archivo_key)).length;
+
+function formatDate(iso: string): string {
+  return new Intl.DateTimeFormat('es-MX', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'America/Mexico_City',
+  }).format(new Date(iso));
+}
+
+function formatBytes(bytes: number | null): string {
+  if (!bytes) return '';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+---
+
+<BaseLayout
+  title={admin ? 'Panel de propuestas | Raúl Meneses' : 'Acceso privado | Raúl Meneses'}
+  description="Acceso privado de administración."
+  noindex={true}
+>
+  <main class="admin-shell">
+    <div class="container py-5">
+      {
+        !admin ? (
+          <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-6 col-lg-4">
+              <div class="admin-card p-4 p-md-5">
+                <p class="admin-tag mb-2">Acceso privado</p>
+                <h1 class="h3 fw-bold mb-2">Iniciar sesión</h1>
+                <p class="text-muted small mb-4">
+                  Ingresa tus credenciales configuradas en el servidor para ver las propuestas de
+                  clientes.
+                </p>
+
+                <form id="admin-login-form" novalidate>
+                  <div class="mb-3">
+                    <label for="admin-user" class="form-label">Usuario</label>
+                    <input
+                      type="text"
+                      id="admin-user"
+                      name="username"
+                      class="form-control admin-input"
+                      autocomplete="username"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="admin-pass" class="form-label">Contraseña</label>
+                    <input
+                      type="password"
+                      id="admin-pass"
+                      name="password"
+                      class="form-control admin-input"
+                      autocomplete="current-password"
+                      required
+                    />
+                  </div>
+                  <div id="login-error" class="alert alert-danger d-none mb-3" role="alert" />
+                  <button type="submit" id="login-submit-btn" class="btn btn-primary w-100 py-2">
+                    Entrar al panel
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div class="py-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+              <div>
+                <p class="admin-tag mb-1">Panel privado · {admin.username}</p>
+                <h1 class="h2 fw-bold mb-0">Propuestas de clientes</h1>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="/" class="btn btn-outline-light btn-sm">
+                  <i class="bi bi-arrow-left me-1" aria-hidden="true" /> Ver portafolio
+                </a>
+                <button type="button" id="logout-btn" class="btn btn-dark btn-sm">
+                  <i class="bi bi-box-arrow-right me-1" aria-hidden="true" /> Cerrar sesión
+                </button>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="admin-stat-card">
+                  <span class="text-muted small">Total recibidos</span>
+                  <strong class="d-block fs-2">{leads.length}</strong>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="admin-stat-card">
+                  <span class="text-muted small">Sin leer</span>
+                  <strong class="d-block fs-2 text-primary" id="unread-counter">
+                    {unreadCount}
+                  </strong>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="admin-stat-card">
+                  <span class="text-muted small">Con documento adjunto</span>
+                  <strong class="d-block fs-2 text-info">{withFileCount}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+              <div class="btn-group" role="group" aria-label="Filtrar mensajes">
+                <button type="button" class="btn btn-primary btn-sm" data-filter="all">
+                  Todos ({leads.length})
+                </button>
+                <button type="button" class="btn btn-outline-light btn-sm" data-filter="unread">
+                  Sin leer ({unreadCount})
+                </button>
+              </div>
+            </div>
+
+            {loadError && <div class="alert alert-danger">{loadError}</div>}
+
+            {leads.length === 0 && !loadError ? (
+              <div class="admin-card p-5 text-center">
+                <i class="bi bi-inbox fs-1 text-muted mb-3 d-block" aria-hidden="true" />
+                <h2 class="h5 fw-bold">Aún no hay propuestas recibidas</h2>
+                <p class="text-muted mb-0">
+                  Cuando un cliente envíe el formulario del portafolio aparecerá aquí.
+                </p>
+              </div>
+            ) : (
+              <div class="d-flex flex-column gap-3" id="leads-list">
+                {leads.map((lead) => (
+                  <article
+                    class={`admin-card p-4 lead-item ${lead.leido ? 'is-read' : 'is-unread'}`}
+                    data-lead-id={lead.id}
+                    data-read={lead.leido ? 'true' : 'false'}
+                  >
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                      <div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                          <h2 class="h5 fw-bold mb-0">{lead.nombre}</h2>
+                          <span
+                            class={`badge ${lead.leido ? 'bg-secondary' : 'bg-primary'}`}
+                            data-status-badge
+                          >
+                            {lead.leido ? 'Leído' : 'Nuevo'}
+                          </span>
+                        </div>
+                        <p class="text-info small mb-0 mt-1">
+                          <i class="bi bi-person-lines-fill me-1" aria-hidden="true" />
+                          {lead.contacto}
+                        </p>
+                      </div>
+                      <small class="text-muted">{formatDate(lead.created_at)}</small>
+                    </div>
+
+                    <p class="lead-idea-text mb-3">{lead.idea}</p>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top border-secondary border-opacity-25">
+                      <div>
+                        {lead.archivo_key ? (
+                          <a
+                            href={`/api/acceso-rm/archivo/${lead.id}`}
+                            class="btn btn-outline-info btn-sm"
+                          >
+                            <i class="bi bi-paperclip me-1" aria-hidden="true" />
+                            Descargar {lead.archivo_nombre || 'adjunto'} (
+                            {formatBytes(lead.archivo_tamano)})
+                          </a>
+                        ) : (
+                          <span class="text-muted small">Sin documento adjunto</span>
+                        )}
+                      </div>
+
+                      <div class="d-flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          class="btn btn-outline-light btn-sm"
+                          data-toggle-read
+                          data-id={lead.id}
+                          data-next-read={lead.leido ? 'false' : 'true'}
+                        >
+                          {lead.leido ? 'Marcar como nuevo' : 'Marcar como leído'}
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-outline-danger btn-sm"
+                          data-delete-lead
+                          data-id={lead.id}
+                        >
+                          <i class="bi bi-trash me-1" aria-hidden="true" /> Eliminar
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </main>
+
+  <script>
+    const loginForm = document.getElementById('admin-login-form') as HTMLFormElement | null;
+    const loginErr = document.getElementById('login-error');
+    const loginBtn = document.getElementById('login-submit-btn') as HTMLButtonElement | null;
+
+    loginForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!loginForm || !loginBtn) return;
+
+      const username = (loginForm.elements.namedItem('username') as HTMLInputElement).value.trim();
+      const password = (loginForm.elements.namedItem('password') as HTMLInputElement).value;
+      loginErr?.classList.add('d-none');
+      loginBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/acceso-rm/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (!res.ok || !data.ok) {
+          if (loginErr) {
+            loginErr.textContent = data.error || 'No se pudo iniciar sesión.';
+            loginErr.classList.remove('d-none');
+          }
+          return;
+        }
+        window.location.reload();
+      } catch {
+        if (loginErr) {
+          loginErr.textContent = 'Error de conexión al iniciar sesión.';
+          loginErr.classList.remove('d-none');
+        }
+      } finally {
+        loginBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('logout-btn')?.addEventListener('click', async () => {
+      await fetch('/api/acceso-rm/logout', { method: 'POST' });
+      window.location.reload();
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.filter;
+        document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+          b.className = b === btn ? 'btn btn-primary btn-sm' : 'btn btn-outline-light btn-sm';
+        });
+        document.querySelectorAll<HTMLElement>('.lead-item').forEach((card) => {
+          const isRead = card.dataset.read === 'true';
+          card.classList.toggle('d-none', mode === 'unread' && isRead);
+        });
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-toggle-read]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.id;
+        const nextRead = btn.dataset.nextRead === 'true';
+        if (!id) return;
+
+        btn.disabled = true;
+        try {
+          const res = await fetch(`/api/acceso-rm/mensajes/${id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ leido: nextRead }),
+          });
+          if (res.ok) window.location.reload();
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-delete-lead]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.id;
+        if (!id || !window.confirm('¿Eliminar esta propuesta permanentemente?')) return;
+
+        btn.disabled = true;
+        try {
+          const res = await fetch(`/api/acceso-rm/mensajes/${id}`, { method: 'DELETE' });
+          if (res.ok) window.location.reload();
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .admin-shell {
+    min-height: 100vh;
+    background: var(--c-dark);
+  }
+
+  .admin-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--c-on-dark);
+  }
+
+  .admin-card {
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-frame);
+    background: var(--c-surface);
+  }
+
+  .admin-stat-card {
+    padding: 18px 22px;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-frame);
+    background: var(--c-surface);
+  }
+
+  .admin-input {
+    background: var(--c-dark);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-control);
+    color: var(--c-ink);
+    padding: 0.65rem 0.85rem;
+  }
+
+  .admin-input:focus {
+    background: #131c2b;
+    border-color: var(--c-on-dark);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .lead-item.is-unread {
+    border-color: var(--c-on-dark);
+  }
+
+  .lead-idea-text {
+    white-space: pre-wrap;
+    color: var(--c-ink);
+    line-height: 1.65;
+  }
+</style>

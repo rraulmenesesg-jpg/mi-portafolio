@@ -1,18 +1,203 @@
-<header id="inicio" class="hero-section">
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="container hero-content">
+<header id="inicio" class="hero-scene">
+  <div class="scene-shell hero-layout">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="status-dot"></span> DESARROLLADOR DE SOFTWARE</p>
-      <h1>Construyo herramientas<br /><span class="gradient-text">digitales con propósito.</span></h1>
+      <h1>Desarrollo sitios web y sistemas a medida para negocios en México.</h1>
+      <p class="hero-summary">
+        Desde páginas comerciales listas para captar clientes hasta aplicaciones internas con base
+        de datos, login privado y gestión de archivos.
+      </p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#proyectos">
-          Explorar proyectos <i class="bi bi-arrow-down-right ms-2"></i>
-        </a>
-        <a class="btn btn-outline-light btn-lg" href="#contacto">
-          Contactar <i class="bi bi-arrow-up-right ms-2"></i>
-        </a>
+        <a class="btn-cobalt" href="/#contacto">Cotizar proyecto</a>
+        <a class="btn-link-plain" href="/#proyectos">Explorar proyectos</a>
       </div>
     </div>
-    <a href="#sobre-mi" class="scroll-cue"><span></span> DESLIZA PARA EXPLORAR</a>
+
+    <aside class="hero-sheet" aria-label="Ficha profesional">
+      <div class="hero-sheet-top">
+        <span class="hero-sheet-tag">Ciudad de México</span>
+        <h2>Raúl Meneses</h2>
+      </div>
+      <p class="hero-sheet-desc">
+        Sitios web comerciales y sistemas a medida con base de datos, velocidad de carga y seguridad
+        en el servidor.
+      </p>
+      <div class="hero-sheet-cta-mobile">
+        <a class="btn-cobalt w-100" href="/#contacto">Cotizar proyecto</a>
+        <a class="hero-sheet-secondary-cta" href="/#proyectos">Explorar proyectos</a>
+      </div>
+      <dl class="hero-sheet-meta">
+        <div>
+          <dt>Stack principal</dt>
+          <dd>Astro, TypeScript, Postgres, Cloudflare</dd>
+        </div>
+        <div>
+          <dt>Entregables</dt>
+          <dd>Web comercial, sistemas con BD, migraciones</dd>
+        </div>
+      </dl>
+      <div class="hero-sheet-links">
+        <a href="/precios">Ver paquetes y costos</a>
+        <a href="/Proyectos/masproyectos">Prácticas HTML/JS</a>
+      </div>
+    </aside>
   </div>
 </header>
+
+<style>
+  .hero-scene {
+    background: var(--c-dark);
+    padding: clamp(118px, 14vw, 168px) 0 clamp(56px, 7vw, 96px);
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.65fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: end;
+  }
+
+  .hero-copy h1 {
+    margin: 0;
+    font-size: clamp(2.45rem, 5.1vw, 4.7rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: var(--c-ink);
+  }
+
+  .hero-summary {
+    margin: 24px 0 0;
+    max-width: 58ch;
+    color: var(--c-muted);
+    font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .hero-sheet {
+    background: var(--c-accent-paper);
+    color: var(--c-accent-paper-ink);
+    padding: 26px 24px;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hero-sheet-tag {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.78;
+    margin-bottom: 4px;
+  }
+
+  .hero-sheet h2 {
+    margin: 0;
+    color: var(--c-accent-paper-ink);
+    font-size: 1.65rem;
+    line-height: 1.05;
+  }
+
+  .hero-sheet-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #1c273a;
+  }
+
+  .hero-sheet-cta-mobile {
+    display: none;
+  }
+
+  .hero-sheet-meta {
+    margin: 0;
+    border-top: 1px solid rgba(16, 24, 35, 0.22);
+    padding-top: 14px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .hero-sheet-meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: #2c3c55;
+  }
+
+  .hero-sheet-meta dd {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--c-accent-paper-ink);
+  }
+
+  .hero-sheet-links {
+    border-top: 1px solid rgba(16, 24, 35, 0.22);
+    padding-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hero-sheet-links a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--c-accent-paper-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 991.98px) {
+    .hero-scene {
+      padding: 96px 0 48px;
+    }
+
+    .hero-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-copy {
+      display: none;
+    }
+
+    .hero-sheet {
+      padding: 28px 22px;
+    }
+
+    .hero-sheet h2 {
+      font-size: clamp(2rem, 8vw, 2.6rem);
+    }
+
+    .hero-sheet-desc {
+      font-size: 0.98rem;
+    }
+
+    .hero-sheet-cta-mobile {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-sheet-secondary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border: 1px solid rgba(16, 24, 35, 0.35);
+      border-radius: var(--radius-control);
+      color: var(--c-accent-paper-ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+  }
+</style>

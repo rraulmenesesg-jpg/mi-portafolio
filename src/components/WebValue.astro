@@ -1,108 +1,105 @@
----
-import d from '../data/porque-web.json';
-import { allowStrongTags, safeURL } from '../utils/sanitize';
-
-const { encabezado: h, razones: r, beneficios: b, objetivos: o, cta: c } = d;
-const ctaUrl = safeURL(c.url) ?? '#contacto';
----
-
-<section id="trabajo" class="section-shell web-value-section">
-  <div class="container section-container website-content" aria-live="polite">
-    <div class="text-center mb-5">
-      <span class="badge bg-primary px-4 py-2 mb-3">{h.badge}</span>
-      <h2 class="display-5 fw-bold text-dark mb-3">
-        {h.titulo} <span class="text-primary">{h.tituloResaltado}</span>
-      </h2>
-    </div>
-
-    <div class="mb-5">
-      <h3 class="h4 fw-bold text-primary mb-4">
-        <i class={`bi ${r.icono} me-2`} aria-hidden="true" />
-        {r.titulo}
-      </h3>
-      <div class="row g-4">
-        {
-          r.items.map((x) => (
-            <div class="col-md-6 col-lg-4">
-              <article class="card h-100 shadow-lg border-0 rounded-4 modern-card">
-                <div class="card-body p-4 d-flex flex-column align-items-center">
-                  <div class="icon-circle mb-3">
-                    <img
-                      src={x.imagen}
-                      alt={x.alt || ''}
-                      class="ico-imagen"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <h3 class="h5 fw-bold text-center mb-3">{x.titulo}</h3>
-                  <p
-                    class="text-muted text-center mb-0"
-                    set:html={allowStrongTags(x.descripcion)}
-                  />
-                </div>
-              </article>
-            </div>
-          ))
-        }
+<section id="trabajo" class="scene-band-tight">
+  <div class="scene-shell">
+    <div class="value-header">
+      <div>
+        <h2>Por qué tener un sitio propio cambia la operación de tu negocio</h2>
+        <p class="value-sub">
+          Depender únicamente de redes sociales limita cómo te encuentran y te obliga a responder
+          las mismas preguntas a mano todos los días.
+        </p>
       </div>
+      <a href="/precios" class="btn-ink-outline">Ver paquetes y costos</a>
     </div>
 
-    <div class="mb-5">
-      <h3 class="h4 fw-bold text-primary mb-4">
-        <i class={`bi ${b.icono} me-2`} aria-hidden="true" />
-        {b.titulo}
-      </h3>
-      <div class="row g-4">
-        {
-          b.items.map((x) => (
-            <div class="col-md-6 col-lg-3">
-              <article class="card h-100 shadow-lg border-0 rounded-4 modern-card text-center">
-                <div class="card-body p-4">
-                  <i class={`bi ${x.icono} display-5 text-info mb-3`} aria-hidden="true" />
-                  <h3 class="h5 fw-bold">{x.titulo}</h3>
-                  <p class="text-muted small mb-0">{x.descripcion}</p>
-                </div>
-              </article>
-            </div>
-          ))
-        }
+    <div class="comparison-table" role="table" aria-label="Comparativa web propia frente a solo redes sociales">
+      <div class="comparison-row comparison-head" role="row">
+        <span role="columnheader">Situación</span>
+        <span role="columnheader">Solo redes sociales</span>
+        <span role="columnheader">Sitio o sistema propio</span>
       </div>
-    </div>
-
-    <div class="mb-5">
-      <h3 class="h4 fw-bold text-primary mb-4">
-        <i class={`bi ${o.icono} me-2`} aria-hidden="true" />
-        {o.titulo}
-      </h3>
-      <div class="row g-4">
-        {
-          o.items.map((x) => (
-            <div class="col-md-6 col-lg-3">
-              <article class="card h-100 shadow-lg border-0 rounded-4 modern-card text-center py-4">
-                <div class="card-body">
-                  <span class="badge bg-primary fs-5 mb-3">{x.numero}</span>
-                  <h3 class="h5 fw-bold">{x.titulo}</h3>
-                  <p class="text-muted small mb-0">{x.descripcion}</p>
-                </div>
-              </article>
-            </div>
-          ))
-        }
+      <div class="comparison-row" role="row">
+        <strong role="cell">Búsquedas en Google</strong>
+        <span role="cell">Tu perfil queda oculto entre publicaciones pasadas.</span>
+        <span role="cell" class="is-good">Apareces cuando buscan tu servicio o zona en Google.</span>
       </div>
-    </div>
-
-    <div class="text-center mt-5 pt-4">
-      <a
-        href={ctaUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary btn-lg px-5 py-3 rounded-4 shadow-lg fs-5"
-      >
-        <i class={`bi ${c.icono} me-2`} aria-hidden="true" />
-        {c.texto}
-      </a>
-      <p class="text-muted mt-3">{c.subtexto}</p>
+      <div class="comparison-row" role="row">
+        <strong role="cell">Información y precios</strong>
+        <span role="cell">Tienes que enviar fotos y costos por chat uno por uno.</span>
+        <span role="cell" class="is-good">Catálogo, horarios y paquetes disponibles 24 horas.</span>
+      </div>
+      <div class="comparison-row" role="row">
+        <strong role="cell">Confianza y seguimiento</strong>
+        <span role="cell">Mensajes dispersos sin historial ordenado de prospectos.</span>
+        <span role="cell" class="is-good">Dominio propio y solicitudes registradas en base de datos.</span>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .value-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .value-header h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    max-width: 24ch;
+  }
+
+  .value-sub {
+    margin: 0;
+    color: var(--c-muted);
+    max-width: 58ch;
+  }
+
+  .comparison-table {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .comparison-row {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr 1.1fr;
+    gap: 16px 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--c-line);
+    align-items: baseline;
+  }
+
+  .comparison-head {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .comparison-row strong {
+    font-family: var(--font-display);
+    color: var(--c-ink);
+  }
+
+  .comparison-row span {
+    color: var(--c-muted);
+    font-size: 0.94rem;
+  }
+
+  .comparison-row .is-good {
+    color: var(--c-ink);
+  }
+
+  @media (max-width: 767.98px) {
+    .comparison-head {
+      display: none;
+    }
+
+    .comparison-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>

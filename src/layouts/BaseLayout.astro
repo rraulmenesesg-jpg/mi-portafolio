@@ -1,4 +1,6 @@
 ---
+import '../styles/main.css';
+
 interface Props {
   title?: string;
   description?: string;
@@ -8,7 +10,7 @@ interface Props {
 
 const {
   title = 'Raúl Meneses | Desarrollador de software',
-  description = 'Portafolio profesional de Raúl Meneses, desarrollador de software. Explora proyectos, tecnologías, metodología y formas de contacto.',
+  description = 'Portafolio profesional de Raúl Meneses, desarrollador de software. Sitios web comerciales, sistemas a medida y aplicaciones en México.',
   canonical = 'https://raulmenesesdev.com/',
   noindex = false,
 } = Astro.props;
@@ -62,7 +64,7 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="author" content="Raúl Meneses" />
-    <meta name="theme-color" content="#080B12" />
+    <meta name="theme-color" content="#101823" />
     <link rel="canonical" href={canonical} />
     <link
       rel="icon"
@@ -75,16 +77,16 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta
       property="og:description"
-      content="Desarrollo soluciones web funcionales, claras y enfocadas en resolver problemas reales."
+      content="Sitios web comerciales, sistemas a medida y aplicaciones en México."
     />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content="Proyectos, tecnologías y soluciones web." />
+    <meta name="twitter:description" content="Proyectos, capacidades y contacto." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -95,7 +97,6 @@ const structuredData = {
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
     />
-    <link rel="stylesheet" href="/assets/css/estilos_index.css" />
     <meta
       name="google-site-verification"
       content="514rqcXLEg8HprQWQzifZyDHMGBMr0QLsX2IFDVGwNA"
@@ -117,34 +118,17 @@ const structuredData = {
   <body>
     <slot />
 
-    <script
-      is:inline
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-      defer
-    ></script>
     <script>
-      const navbar = document.querySelector('.navbar');
+      const header = document.querySelector('[data-site-header]');
       const year = document.getElementById('current-year');
 
       if (year) year.textContent = String(new Date().getFullYear());
 
-      const updateNavbar = () => {
-        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 24);
+      const updateHeader = () => {
+        if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
       };
-      updateNavbar();
-      window.addEventListener('scroll', updateNavbar, { passive: true });
-
-      document.querySelectorAll('#navbarNav .nav-link, #navbarNav .nav-cta').forEach((link) => {
-        link.addEventListener('click', () => {
-          const menu = document.getElementById('navbarNav');
-          const bs = (window as unknown as {
-            bootstrap?: { Collapse?: { getOrCreateInstance: (el: Element) => { hide: () => void } } };
-          }).bootstrap;
-          if (menu?.classList.contains('show') && bs?.Collapse) {
-            bs.Collapse.getOrCreateInstance(menu).hide();
-          }
-        });
-      });
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
     </script>
   </body>
 </html>
