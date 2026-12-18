@@ -20,5 +20,8 @@
     "@neondatabase/serverless": "^1.2.2",
     "astro": "^7.5.2",
     "aws4fetch": "^1.0.20"
+  },
+  "devDependencies": {
+    "cf": "^1.1.0"
   }
 }
