@@ -1,0 +1,108 @@
+---
+import d from '../data/porque-web.json';
+import { allowStrongTags, safeURL } from '../utils/sanitize';
+
+const { encabezado: h, razones: r, beneficios: b, objetivos: o, cta: c } = d;
+const ctaUrl = safeURL(c.url) ?? '#contacto';
+---
+
+<section id="trabajo" class="section-shell web-value-section">
+  <div class="container section-container website-content" aria-live="polite">
+    <div class="text-center mb-5">
+      <span class="badge bg-primary px-4 py-2 mb-3">{h.badge}</span>
+      <h2 class="display-5 fw-bold text-dark mb-3">
+        {h.titulo} <span class="text-primary">{h.tituloResaltado}</span>
+      </h2>
+    </div>
+
+    <div class="mb-5">
+      <h3 class="h4 fw-bold text-primary mb-4">
+        <i class={`bi ${r.icono} me-2`} aria-hidden="true" />
+        {r.titulo}
+      </h3>
+      <div class="row g-4">
+        {
+          r.items.map((x) => (
+            <div class="col-md-6 col-lg-4">
+              <article class="card h-100 shadow-lg border-0 rounded-4 modern-card">
+                <div class="card-body p-4 d-flex flex-column align-items-center">
+                  <div class="icon-circle mb-3">
+                    <img
+                      src={x.imagen}
+                      alt={x.alt || ''}
+                      class="ico-imagen"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3 class="h5 fw-bold text-center mb-3">{x.titulo}</h3>
+                  <p
+                    class="text-muted text-center mb-0"
+                    set:html={allowStrongTags(x.descripcion)}
+                  />
+                </div>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mb-5">
+      <h3 class="h4 fw-bold text-primary mb-4">
+        <i class={`bi ${b.icono} me-2`} aria-hidden="true" />
+        {b.titulo}
+      </h3>
+      <div class="row g-4">
+        {
+          b.items.map((x) => (
+            <div class="col-md-6 col-lg-3">
+              <article class="card h-100 shadow-lg border-0 rounded-4 modern-card text-center">
+                <div class="card-body p-4">
+                  <i class={`bi ${x.icono} display-5 text-info mb-3`} aria-hidden="true" />
+                  <h3 class="h5 fw-bold">{x.titulo}</h3>
+                  <p class="text-muted small mb-0">{x.descripcion}</p>
+                </div>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mb-5">
+      <h3 class="h4 fw-bold text-primary mb-4">
+        <i class={`bi ${o.icono} me-2`} aria-hidden="true" />
+        {o.titulo}
+      </h3>
+      <div class="row g-4">
+        {
+          o.items.map((x) => (
+            <div class="col-md-6 col-lg-3">
+              <article class="card h-100 shadow-lg border-0 rounded-4 modern-card text-center py-4">
+                <div class="card-body">
+                  <span class="badge bg-primary fs-5 mb-3">{x.numero}</span>
+                  <h3 class="h5 fw-bold">{x.titulo}</h3>
+                  <p class="text-muted small mb-0">{x.descripcion}</p>
+                </div>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="text-center mt-5 pt-4">
+      <a
+        href={ctaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-lg px-5 py-3 rounded-4 shadow-lg fs-5"
+      >
+        <i class={`bi ${c.icono} me-2`} aria-hidden="true" />
+        {c.texto}
+      </a>
+      <p class="text-muted mt-3">{c.subtexto}</p>
+    </div>
+  </div>
+</section>

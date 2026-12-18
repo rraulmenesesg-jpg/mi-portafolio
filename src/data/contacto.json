@@ -1,0 +1,38 @@
+{
+  "contacto": [
+    {
+      "id": "correo",
+      "tipo": "correo",
+      "titulo": "Correo Electrónico",
+      "valor": "r.raulmenesesg@gmail.com",
+      "enlace": "https://mail.google.com/mail/?view=cm&fs=1&to=r.raulmenesesg@gmail.com",
+      "btnTexto": "📧 Enviar correo",
+      "btnClase": "btn btn-outline-primary btn-sm"
+    },
+    {
+      "id": "whatsapp",
+      "tipo": "whatsapp",
+      "titulo": "Contacto Directo (WhatsApp)",
+      "valor": "+52 1 55 2514 8761",
+      "enlace": "https://wa.me/5215525148761",
+      "btnTexto": "Enviar mensaje",
+      "btnClase": "btn btn-success d-inline-flex align-items-center gap-2 shadow"
+    }
+  ],
+  "redes": [
+    {
+      "id": "linkedin",
+      "nombre": "LinkedIn",
+      "url": "https://www.linkedin.com/in/raul-meneses-2006-mx",
+      "icono": "bi-linkedin",
+      "clase": "btn btn-primary btn-lg mx-2"
+    },
+    {
+      "id": "github",
+      "nombre": "GitHub",
+      "url": "https://github.com/rraulmenesesg-jpg",
+      "icono": "bi-github",
+      "clase": "btn btn-dark btn-lg mx-2"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+---
+import rawSkills from '../data/habilidades.json';
+
+interface SkillCategory {
+  id: string;
+  titulo: string;
+  icono: string;
+  colorClase: string;
+  tecnologias: string[];
+}
+
+const seen = new Set<string>();
+const skills = (rawSkills as SkillCategory[]).filter((x) => {
+  if (
+    !x ||
+    typeof x.id !== 'string' ||
+    seen.has(x.id) ||
+    typeof x.titulo !== 'string' ||
+    typeof x.icono !== 'string' ||
+    typeof x.colorClase !== 'string' ||
+    !Array.isArray(x.tecnologias)
+  ) {
+    return false;
+  }
+  seen.add(x.id);
+  return true;
+});
+---
+
+<section id="habilidades" class="section-shell skills-section">
+  <div class="container section-container">
+    <div class="section-heading">
+      <p class="eyebrow">03 / CAJA DE HERRAMIENTAS</p>
+      <h2>Tecnologías que <span class="gradient-text">utilizo.</span></h2>
+      <p class="section-copy">
+        Herramientas y tecnologías que utilizo para desarrollar sitios web, aplicaciones y sistemas.
+      </p>
+    </div>
+
+    <div class="row g-4 skills-grid" aria-live="polite">
+      {
+        skills.map((x) => (
+          <div class="col-md-6 col-lg-4" data-skill-id={x.id}>
+            <article class="card h-100 border-0 shadow p-3 modern-card">
+              <div class="card-body text-center">
+                <div class={`mb-3 ${x.colorClase}`}>
+                  <i class={`bi ${x.icono} fs-1`} aria-hidden="true" />
+                </div>
+                <h3 class="h5 fw-bold">{x.titulo}</h3>
+                <hr class="w-25 mx-auto" />
+                <p class="text-muted small mb-0">{x.tecnologias.join(', ')}</p>
+              </div>
+            </article>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,110 @@
+[
+  {
+    "folder": "alfa",
+    "nombre": "Alfa de Cronbach",
+    "entry": "alfa/alfa.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "audio",
+    "nombre": "Audio Alarma",
+    "entry": "audio/audio.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "cal complet",
+    "nombre": "Calculadora Completa",
+    "entry": "cal complet/calculadora_completa.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "cartelera cine",
+    "nombre": "Cartelera Cine",
+    "entry": "cartelera cine/index.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "contructores",
+    "nombre": "Constructores",
+    "entry": "contructores/contructores.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "for",
+    "nombre": "Los For",
+    "entry": "for/index.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "funciones",
+    "nombre": "Funciones",
+    "entry": "funciones/index.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "motor",
+    "nombre": "Prototipos ej. Motores",
+    "entry": "motor/index.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "operadores",
+    "nombre": "Operadores",
+    "entry": "operadores/intex.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "PARCTUCA",
+    "nombre": "Desafío de Preguntas",
+    "entry": "PARCTUCA/index.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "procero 2",
+    "nombre": "Carrito de Compras",
+    "entry": "procero 2/index.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "REMEDIAL",
+    "nombre": "Calculadora Física",
+    "entry": "REMEDIAL/index.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "remedial 2corte",
+    "nombre": "Ahorros Inteligentes",
+    "entry": "remedial 2corte/index.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "SISTEMA ABAROTES",
+    "nombre": "Sistema Abarrotes",
+    "entry": "SISTEMA ABAROTES/index2for.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "SISTEMA ACADEMICO",
+    "nombre": "Sistema Académico",
+    "entry": "SISTEMA ACADEMICO/sistema.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "SISTEMA AERONABES",
+    "nombre": "Sistema de Aerolíneas",
+    "entry": "SISTEMA AERONABES/sistem_aerio.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "tareas",
+    "nombre": "Retos",
+    "entry": "tareas/inde.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "folder": "trivia",
+    "nombre": "Trivia",
+    "entry": "trivia/index.html",
+    "herramientas": ["HTML", "CSS", "JavaScript"]
+  }
+]

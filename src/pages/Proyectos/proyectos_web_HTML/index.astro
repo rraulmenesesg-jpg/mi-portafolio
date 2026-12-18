@@ -1,0 +1,454 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import catalog from '../../../data/mas-proyectos.json';
+
+interface ExplorerFile {
+  name: string;
+  relPath: string;
+  url: string;
+  ext: string;
+  sizeBytes: number;
+  sizeLabel: string;
+}
+
+interface ExplorerFolder {
+  folder: string;
+  slug: string;
+  nombre: string;
+  demoUrl: string | null;
+  files: ExplorerFile[];
+  totalBytes: number;
+  totalLabel: string;
+}
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  return `${(bytes / 1024).toFixed(1)} KB`;
+}
+
+function toSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function collectFiles(dir: string, baseDir: string): ExplorerFile[] {
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const results: ExplorerFile[] = [];
+
+  for (const entry of entries) {
+    if (entry.name.startsWith('.')) continue;
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectFiles(fullPath, baseDir));
+      continue;
+    }
+    if (!entry.isFile()) continue;
+
+    const relPosix = path.relative(baseDir, fullPath).split(path.sep).join('/');
+    const stats = fs.statSync(fullPath);
+    const ext = path.extname(entry.name).replace('.', '').toUpperCase() || 'ARCHIVO';
+    results.push({
+      name: entry.name,
+      relPath: relPosix,
+      url: encodeURI(`/Proyectos/proyectos_web_HTML/${relPosix}`),
+      ext,
+      sizeBytes: stats.size,
+      sizeLabel: formatSize(stats.size),
+    });
+  }
+
+  return results.sort((a, b) => a.relPath.localeCompare(b.relPath, 'es'));
+}
+
+const rootDir = path.resolve(process.cwd(), 'public/Proyectos/proyectos_web_HTML');
+const catalogByFolder = new Map(catalog.map((item) => [item.folder, item]));
+
+const folderDirs = fs
+  .readdirSync(rootDir, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
+  .map((entry) => entry.name)
+  .sort((a, b) => a.localeCompare(b, 'es'));
+
+const folders: ExplorerFolder[] = folderDirs.map((folderName) => {
+  const folderPath = path.join(rootDir, folderName);
+  const files = collectFiles(folderPath, rootDir);
+  const totalBytes = files.reduce((acc, f) => acc + f.sizeBytes, 0);
+  const meta = catalogByFolder.get(folderName);
+  const fallbackHtml = files.find((f) => f.ext === 'HTML');
+  const demoUrl = meta?.entry
+    ? encodeURI(`/Proyectos/proyectos_web_HTML/${meta.entry}`)
+    : fallbackHtml?.url ?? null;
+
+  return {
+    folder: folderName,
+    slug: toSlug(folderName),
+    nombre: meta?.nombre ?? folderName,
+    demoUrl,
+    files,
+    totalBytes,
+    totalLabel: formatSize(totalBytes),
+  };
+});
+
+const totalFiles = folders.reduce((acc, folder) => acc + folder.files.length, 0);
+const totalBytes = folders.reduce((acc, folder) => acc + folder.totalBytes, 0);
+const allFilesForZip = folders.flatMap((folder) =>
+  folder.files.map((file) => ({ path: file.relPath, url: file.url }))
+);
+---
+
+<BaseLayout
+  title="Explorar archivos | Proyectos Web HTML — Raúl Meneses"
+  description="Explora, visualiza y descarga todos los archivos fuente de los proyectos HTML, CSS y JavaScript."
+  canonical="https://raulmenesesdev.com/Proyectos/proyectos_web_HTML/"
+>
+  <Navbar />
+  <main>
+    <section class="section-shell explorer-section">
+      <div class="container section-container">
+        <div class="section-heading heading-row">
+          <div>
+            <p class="eyebrow">REPOSITORIO DE PRÁCTICAS</p>
+            <h1>Explorar todos <span class="gradient-text">los archivos.</span></h1>
+            <p class="section-copy">
+              {folders.length} carpetas · {totalFiles} archivos · {formatSize(totalBytes)} en total.
+              Puedes abrir cualquier demo o descargar archivos individuales y carpetas completas en ZIP.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="/Proyectos/masproyectos" class="btn btn-outline-light">
+              <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Volver a Más proyectos
+            </a>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-zip-all
+              data-zip-name="proyectos_web_HTML.zip"
+              data-zip-files={JSON.stringify(allFilesForZip)}
+            >
+              <i class="bi bi-file-earmark-zip me-1" aria-hidden="true"></i> Descargar todo (.zip)
+            </button>
+          </div>
+        </div>
+
+        <div class="explorer-toolbar mb-4">
+          <div class="input-group">
+            <span class="input-group-text explorer-search-icon">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </span>
+            <input
+              type="search"
+              id="explorer-search"
+              class="form-control explorer-search-input"
+              placeholder="Filtrar por carpeta, proyecto o nombre de archivo (ej. alfa, .js, sistema)..."
+              aria-label="Filtrar carpetas y archivos"
+            />
+          </div>
+        </div>
+
+        <div class="row g-4" id="explorer-grid">
+          {
+            folders.map((folder) => {
+              const folderZipEntries = folder.files.map((f) => ({
+                path: f.relPath.replace(`${folder.folder}/`, ''),
+                url: f.url,
+              }));
+              return (
+                <div
+                  class="col-lg-6 explorer-folder-col"
+                  id={`carpeta-${folder.slug}`}
+                  data-search={`${folder.nombre} ${folder.folder} ${folder.files.map((f) => f.relPath).join(' ')}`.toLowerCase()}
+                >
+                  <article class="explorer-card h-100">
+                    <div class="explorer-card-header">
+                      <div>
+                        <span class="explorer-folder-path">
+                          <i class="bi bi-folder2-open me-1" aria-hidden="true" />
+                          proyectos_web_HTML/{folder.folder}/
+                        </span>
+                        <h2 class="h4 fw-bold mb-1 mt-1">{folder.nombre}</h2>
+                        <small class="explorer-meta">
+                          {folder.files.length} archivos · {folder.totalLabel}
+                        </small>
+                      </div>
+                      <div class="d-flex flex-wrap gap-2">
+                        {folder.demoUrl && (
+                          <a
+                            href={folder.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary btn-sm"
+                          >
+                            <i class="bi bi-play-circle-fill me-1" aria-hidden="true" /> Ver demo
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          class="btn btn-outline-light btn-sm"
+                          data-zip-folder
+                          data-zip-name={`${folder.slug || folder.folder}.zip`}
+                          data-zip-files={JSON.stringify(folderZipEntries)}
+                        >
+                          <i class="bi bi-download me-1" aria-hidden="true" /> ZIP
+                        </button>
+                      </div>
+                    </div>
+
+                    <ul class="explorer-file-list list-unstyled mb-0">
+                      {folder.files.map((file) => {
+                        const subPath = file.relPath.slice(folder.folder.length + 1);
+                        return (
+                          <li class="explorer-file-row">
+                            <div class="explorer-file-info">
+                              <span class="explorer-ext-badge">{file.ext}</span>
+                              <span class="explorer-file-name" title={subPath}>
+                                {subPath}
+                              </span>
+                              <small class="explorer-file-size">{file.sizeLabel}</small>
+                            </div>
+                            <div class="explorer-file-actions">
+                              <a
+                                href={file.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-sm btn-outline-secondary"
+                                title={`Abrir ${file.name}`}
+                              >
+                                <i class="bi bi-box-arrow-up-right" aria-hidden="true" />
+                                <span class="visually-hidden">Abrir</span>
+                              </a>
+                              <a
+                                href={file.url}
+                                download={file.name}
+                                class="btn btn-sm btn-dark"
+                                title={`Descargar ${file.name}`}
+                              >
+                                <i class="bi bi-download me-1" aria-hidden="true" />
+                                Descargar
+                              </a>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </article>
+                </div>
+              );
+            })
+          }
+        </div>
+
+        <p id="explorer-empty" class="alert alert-warning mt-4 d-none">
+          No se encontraron carpetas ni archivos que coincidan con tu búsqueda.
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+
+  <script>
+    import { buildZip } from '../../../utils/zip';
+
+    interface FileRef {
+      path: string;
+      url: string;
+    }
+
+    async function downloadZipFromButton(button: HTMLButtonElement) {
+      const raw = button.dataset.zipFiles;
+      const zipName = button.dataset.zipName || 'archivos.zip';
+      if (!raw) return;
+
+      const files = JSON.parse(raw) as FileRef[];
+      const originalHtml = button.innerHTML;
+      button.disabled = true;
+      button.innerHTML = '<i class="bi bi-hourglass-split me-1" aria-hidden="true"></i> Empaquetando...';
+
+      try {
+        const entries = await Promise.all(
+          files.map(async (f) => {
+            const response = await fetch(f.url);
+            if (!response.ok) throw new Error(`HTTP ${response.status} al leer ${f.path}`);
+            const buffer = await response.arrayBuffer();
+            return { path: f.path, data: new Uint8Array(buffer) };
+          })
+        );
+
+        const blob = buildZip(entries);
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = zipName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(objectUrl);
+      } catch (err) {
+        console.error('[ExplorerZip] Error al generar ZIP:', err);
+        alert('No se pudo generar el archivo ZIP. Intenta descargar los archivos individualmente.');
+      } finally {
+        button.disabled = false;
+        button.innerHTML = originalHtml;
+      }
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-zip-folder], [data-zip-all]').forEach((btn) => {
+      btn.addEventListener('click', () => downloadZipFromButton(btn));
+    });
+
+    const searchInput = document.getElementById('explorer-search') as HTMLInputElement | null;
+    const cols = Array.from(document.querySelectorAll<HTMLElement>('.explorer-folder-col'));
+    const emptyNotice = document.getElementById('explorer-empty');
+
+    searchInput?.addEventListener('input', () => {
+      const term = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      for (const col of cols) {
+        const haystack = col.dataset.search || '';
+        const match = !term || haystack.includes(term);
+        col.classList.toggle('d-none', !match);
+        if (match) visible++;
+      }
+
+      emptyNotice?.classList.toggle('d-none', visible > 0);
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .explorer-section {
+    padding-top: 132px;
+    background: #080b12;
+  }
+
+  .explorer-toolbar .explorer-search-icon {
+    background: #101827;
+    border-color: var(--line);
+    color: var(--blue-light);
+  }
+
+  .explorer-search-input {
+    background: #101827;
+    border-color: var(--line);
+    color: var(--text);
+    padding: 0.75rem 1rem;
+  }
+
+  .explorer-search-input::placeholder {
+    color: var(--muted);
+  }
+
+  .explorer-search-input:focus {
+    background: #141f31;
+    border-color: var(--blue);
+    color: #fff;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+  }
+
+  .explorer-card {
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #141f31, #0f1725);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .explorer-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .explorer-folder-path {
+    color: var(--blue-light);
+    font-size: 0.78rem;
+    font-family: monospace;
+  }
+
+  .explorer-meta {
+    color: var(--muted);
+  }
+
+  .explorer-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .explorer-file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(8, 11, 18, 0.55);
+    border: 1px solid rgba(151, 171, 204, 0.1);
+  }
+
+  .explorer-file-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .explorer-ext-badge {
+    flex: 0 0 auto;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #a9cbff;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(105, 165, 255, 0.25);
+  }
+
+  .explorer-file-name {
+    font-family: monospace;
+    font-size: 0.84rem;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .explorer-file-size {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .explorer-file-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 575.98px) {
+    .explorer-file-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .explorer-file-actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

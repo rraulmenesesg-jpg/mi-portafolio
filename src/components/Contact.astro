@@ -1,0 +1,76 @@
+---
+import data from '../data/contacto.json';
+import { safeURL } from '../utils/sanitize';
+
+const contacto = data.contacto.filter(
+  (x) => safeURL(x.enlace, ['http:', 'https:', 'mailto:', 'tel:']) !== null
+);
+const redes = data.redes.filter((x) => safeURL(x.url) !== null);
+---
+
+<section id="contacto" class="section-shell contact-section">
+  <div class="container section-container">
+    <div class="contact-panel">
+      <div class="contact-intro">
+        <p class="eyebrow">06 / SIGUIENTE PASO</p>
+        <h2>¿Tienes una idea?<br /><span class="gradient-text">Hablemos.</span></h2>
+        <p class="section-copy">
+          Cuéntame qué tienes en mente. Podemos revisar el objetivo y encontrar una forma de
+          llevarlo a cabo.
+        </p>
+      </div>
+
+      <div class="contact-content" aria-live="polite">
+        <div class="row mb-4">
+          {
+            contacto.map((x) => {
+              const isWhatsApp = x.tipo === 'whatsapp';
+              return (
+                <div class="col-md-6 text-center mb-3">
+                  <h3 class="h5 fw-semibold text-muted mb-3">{x.titulo}</h3>
+                  <a
+                    href={x.enlace}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={`lead text-decoration-none ${isWhatsApp ? 'text-success' : 'text-primary'}`}
+                  >
+                    {x.valor}
+                  </a>
+                  <div class="mt-3">
+                    <a
+                      href={x.enlace}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class={x.btnClase || 'btn btn-outline-primary btn-sm'}
+                    >
+                      {isWhatsApp && <i class="bi bi-whatsapp me-1" aria-hidden="true" />}
+                      {x.btnTexto || 'Enviar mensaje'}
+                    </a>
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+        <hr class="my-4" />
+        <div class="text-center">
+          <h3 class="h5 fw-semibold text-muted mb-3">Perfiles profesionales</h3>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            {
+              redes.map((x) => (
+                <a
+                  href={x.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={x.clase || 'btn btn-outline-primary'}
+                >
+                  <i class={`bi ${x.icono}`} aria-hidden="true" /> {x.nombre}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
