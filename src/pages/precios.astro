@@ -4,12 +4,42 @@ import Navbar from '../components/Navbar.astro';
 import WebValue from '../components/WebValue.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+const pricingSchema = [
+  {
+    '@type': 'OfferCatalog',
+    name: 'Paquetes de desarrollo web en México',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        name: 'Presencia Comercial',
+        price: '5600',
+        priceCurrency: 'MXN',
+        url: 'https://raulmenesesdev.com/precios/',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Gestión de Clientes',
+        price: '10300',
+        priceCurrency: 'MXN',
+        url: 'https://raulmenesesdev.com/precios/',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Empresarial',
+        price: '15500',
+        priceCurrency: 'MXN',
+        url: 'https://raulmenesesdev.com/precios/',
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
-  title="Paquetes y Costos | Raúl Meneses"
-  description="Costos y paquetes de páginas y sitios web ofrecidos por Raúl Meneses."
-  canonical="https://raulmenesesdev.com/precios"
+  title="Precios de Páginas Web y Sistemas a Medida en México | Raúl Meneses"
+  description="Costos y paquetes de páginas web comerciales y sistemas con base de datos en México desde $5,600 MXN bajo hitos claros."
+  canonical="https://raulmenesesdev.com/precios/"
+  extraSchema={pricingSchema}
 >
   <Navbar />
   <main>

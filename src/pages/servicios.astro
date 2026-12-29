@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+const serviceSchema = [
+  {
+    '@type': 'Service',
+    serviceType: 'Desarrollo de páginas web comerciales y sistemas a medida',
+    provider: { '@id': 'https://raulmenesesdev.com/#person' },
+    areaServed: {
+      '@type': 'Country',
+      name: 'México',
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Servicios de Desarrollo Web',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          name: 'Sitios web comerciales con SEO técnico',
+          price: '5600',
+          priceCurrency: 'MXN',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Aplicaciones web con base de datos y panel privado',
+          price: '10300',
+          priceCurrency: 'MXN',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Sistemas empresariales a medida y migraciones a Astro',
+          price: '15500',
+          priceCurrency: 'MXN',
+        },
+      ],
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="Servicios de Desarrollo Web, SEO y Sistemas a Medida | Raúl Meneses"
+  description="Creación de páginas web rápidas en Astro, tiendas, catálogos QR, sistemas con base de datos Postgres y migraciones para negocios en México."
+  canonical="https://raulmenesesdev.com/servicios/"
+  extraSchema={serviceSchema}
+>
+  <Navbar />
+  <main>
+    <section class="services-hero">
+      <div class="scene-shell">
+        <span class="services-kicker">Servicios · México y remoto</span>
+        <h1>Desarrollo web orientado a captar clientes y ordenar tu operación.</h1>
+        <p class="services-lead">
+          Construyo sitios comerciales rápidos para posicionar en Google y campañas de Google Ads,
+          así como sistemas internos con base de datos, autenticación y panel administrativo propio.
+        </p>
+        <div class="services-actions">
+          <a href="/#contacto" class="btn-cobalt">Solicitar cotización</a>
+          <a href="/precios/" class="btn-ink-outline">Ver paquetes y costos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene-band">
+      <div class="scene-shell services-grid">
+        <article class="service-slab">
+          <span class="service-tag">01 · Captación</span>
+          <h2>Sitios web comerciales y landing pages para Google Ads</h2>
+          <p>
+            Páginas diseñadas para cargar en milisegundos sobre Cloudflare Workers, con estructura
+            clara de oferta, botones directos a WhatsApp y formulario con medición de conversiones.
+          </p>
+          <ul>
+            <li>SEO técnico limpio: URLs canónicas, sitemap, Open Graph y datos estructurados.</li>
+            <li>Diseño móvil nativo sin elementos encimados ni plantillas genéricas lentas.</li>
+            <li>Integración lista para Google Tag Manager, Analytics y Google Ads.</li>
+          </ul>
+        </article>
+
+        <article class="service-slab">
+          <span class="service-tag">02 · Operación</span>
+          <h2>Sistemas web con base de datos y acceso privado</h2>
+          <p>
+            Herramientas a medida para reemplazar hojas de cálculo dispersas o mensajes sueltos por
+            un panel seguro con roles, registros ordenados y subida de documentos.
+          </p>
+          <ul>
+            <li>Base de datos PostgreSQL (Neon) y almacenamiento privado de archivos PDF/DOCX.</li>
+            <li>Sesiones protegidas con cookies HttpOnly, limitación de intentos y validación en servidor.</li>
+            <li>Agendas, control de clientes, seguimiento de prospectos y catálogos administrables.</li>
+          </ul>
+        </article>
+
+        <article class="service-slab">
+          <span class="service-tag">03 · Optimización</span>
+          <h2>Migración a Astro y mejora de velocidad</h2>
+          <p>
+            Si ya tienes un sitio hecho en HTML puro o una plantilla pesada, lo migro a Astro con
+            rendimiento estático/híbrido, cabeceras de seguridad HTTPS/CSP y formulario conectado a BD.
+          </p>
+          <ul>
+            <li>Auditoría técnica de rutas, redirecciones 301 y etiquetas meta duplicadas.</li>
+            <li>Despliegue en Cloudflare con costos mínimos de operación.</li>
+            <li>3 meses iniciales de soporte preventivo incluidos al publicar.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .services-hero {
+    background: var(--c-dark);
+    padding: clamp(120px, 14vw, 164px) 0 clamp(44px, 6vw, 72px);
+  }
+
+  .services-kicker {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--c-on-dark);
+    margin-bottom: 14px;
+  }
+
+  .services-hero h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2.15rem, 4.6vw, 4rem);
+    max-width: 19ch;
+    line-height: 1.05;
+  }
+
+  .services-lead {
+    margin: 0 0 28px;
+    max-width: 60ch;
+    color: var(--c-muted);
+    font-size: clamp(1.02rem, 1.4vw, 1.14rem);
+  }
+
+  .services-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .service-slab {
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-frame);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .service-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--c-on-dark);
+    text-transform: uppercase;
+  }
+
+  .service-slab h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .service-slab p {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: 0.94rem;
+  }
+
+  .service-slab ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 8px;
+    color: var(--c-ink);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 991.98px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

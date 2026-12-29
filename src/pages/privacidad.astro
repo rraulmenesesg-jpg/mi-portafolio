@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Aviso de Privacidad y Uso de Cookies | Raúl Meneses"
+  description="Aviso de Privacidad Integral sobre el tratamiento de datos del formulario de contacto y uso de cookies en raulmenesesdev.com."
+  canonical="https://raulmenesesdev.com/privacidad/"
+>
+  <Navbar />
+  <main class="legal-scene">
+    <div class="scene-shell legal-shell">
+      <div class="legal-head">
+        <span class="legal-kicker">Documento legal · Última actualización: diciembre 2026</span>
+        <h1>Aviso de Privacidad y Cookies</h1>
+        <p>
+          En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los
+          Particulares (México), te informo cómo se recaban, protegen y utilizan los datos que
+          compartes en <strong>raulmenesesdev.com</strong>.
+        </p>
+      </div>
+
+      <div class="legal-sections">
+        <section>
+          <h2>1. Responsable del tratamiento</h2>
+          <p>
+            <strong>Raúl Meneses</strong>, desarrollador de software independiente con domicilio en
+            Ciudad de México, México. Para cualquier solicitud relacionada con tus datos personales
+            puedes escribir a{' '}
+            <a href="mailto:r.raulmenesesg@gmail.com" class="btn-link-plain">
+              r.raulmenesesg@gmail.com
+            </a>
+            .
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Datos personales recabados</h2>
+          <p>
+            Únicamente recabamos los datos que decides proporcionar voluntariamente en el formulario
+            de contacto:
+          </p>
+          <ul>
+            <li>Nombre completo o razón social de tu empresa.</li>
+            <li>Correo electrónico o número de teléfono / WhatsApp para respuesta.</li>
+            <li>Descripción de tu proyecto o cotización solicitada.</li>
+            <li>Documento opcional en formato <code>.pdf</code> o <code>.docx</code> (máx. 5 MB).</li>
+          </ul>
+          <p>No recabamos datos personales sensibles ni información bancaria a través del sitio.</p>
+        </section>
+
+        <section>
+          <h2>3. Finalidad y almacenamiento seguro</h2>
+          <p>
+            La información se utiliza exclusivamente para evaluar tu requerimiento técnico, preparar
+            cotizaciones y dar seguimiento comercial por el canal que indicaste. Los registros se
+            almacenan en infraestructura privada (PostgreSQL en Neon y almacenamiento de objetos
+            privado accesible solo mediante sesión autenticada del titular). No vendemos ni cedemos
+            tus datos a terceros con fines de prospección ajena.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Uso de cookies y medición (Google Tag Manager / Google Ads)</h2>
+          <p>Este sitio distingue dos categorías de almacenamiento y cookies:</p>
+          <ul>
+            <li>
+              <strong>Esenciales:</strong> necesarias para recordar tu preferencia de privacidad,
+              proteger formularios frente a envíos automatizados y mantener la estabilidad del sitio.
+            </li>
+            <li>
+              <strong>Medición y campañas (opcionales):</strong> mediante Google Tag Manager,
+              Analytics y medición de conversiones de Google Ads únicamente cuando aceptas cookies
+              en el aviso inferior. Puedes cambiar o revocar esta preferencia en cualquier momento
+              desde el botón <em>Preferencias de cookies</em> en el pie de página.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>5. Derechos ARCO y eliminación de registros</h2>
+          <p>
+            Puedes solicitar en cualquier momento el acceso, rectificación, cancelación u oposición
+            al tratamiento de tus datos y archivos enviados escribiendo a{' '}
+            <a href="mailto:r.raulmenesesg@gmail.com" class="btn-link-plain">
+              r.raulmenesesg@gmail.com
+            </a>{' '}
+            con el asunto <em>Privacidad ARCO</em>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .legal-scene {
+    background: var(--c-dark);
+    padding: clamp(120px, 14vw, 156px) 0 84px;
+  }
+
+  .legal-shell {
+    max-width: 860px;
+  }
+
+  .legal-kicker {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: var(--c-on-dark);
+    margin-bottom: 12px;
+  }
+
+  .legal-head {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--c-line);
+    margin-bottom: 32px;
+  }
+
+  .legal-head h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+  }
+
+  .legal-head p {
+    margin: 0;
+    color: var(--c-muted);
+  }
+
+  .legal-sections {
+    display: grid;
+    gap: 28px;
+  }
+
+  .legal-sections section {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .legal-sections h2 {
+    margin: 0 0 10px;
+    font-size: 1.28rem;
+  }
+
+  .legal-sections p,
+  .legal-sections li {
+    color: var(--c-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .legal-sections ul {
+    margin: 10px 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+  }
+</style>

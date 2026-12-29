@@ -24,7 +24,12 @@ const redes = data.redes.filter((x) => safeURL(x.url) !== null);
               <div class="contact-channel-row">
                 <dt>{x.titulo}</dt>
                 <dd>
-                  <a href={x.enlace} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={x.enlace}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-channel={x.id}
+                  >
                     {x.valor}
                   </a>
                 </dd>
@@ -115,6 +120,11 @@ const redes = data.redes.filter((x) => safeURL(x.url) !== null);
 
           <div id="lead-form-status" class="alert d-none mb-3" role="status" aria-live="polite"></div>
 
+          <p class="lead-consent-note">
+            Al enviar tu propuesta aceptas el <a href="/privacidad/">Aviso de Privacidad</a> y los{' '}
+            <a href="/terminos/">Términos y Condiciones</a>.
+          </p>
+
           <button type="submit" id="lead-submit-btn" class="btn-cobalt w-100">
             Enviar propuesta
           </button>
@@ -193,6 +203,12 @@ const redes = data.redes.filter((x) => safeURL(x.url) !== null);
       }
 
       form.reset();
+      const dlWindow = window as unknown as { dataLayer?: Record<string, unknown>[] };
+      dlWindow.dataLayer = dlWindow.dataLayer || [];
+      dlWindow.dataLayer.push({
+        event: 'generate_lead',
+        lead_channel: 'contact_form',
+      });
       showStatus(
         'success',
         'Recibí tu propuesta correctamente. Me pondré en contacto contigo pronto.'
@@ -203,6 +219,16 @@ const redes = data.redes.filter((x) => safeURL(x.url) !== null);
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
     }
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-track-channel]').forEach((anchor) => {
+    anchor.addEventListener('click', () => {
+      const dlWindow = window as unknown as { dataLayer?: Record<string, unknown>[] };
+      dlWindow.dataLayer = dlWindow.dataLayer || [];
+      dlWindow.dataLayer.push({
+        event: 'contact_click',
+        contact_channel: anchor.dataset.trackChannel || 'unknown',
+      });
+    });
   });
 </script>
 
@@ -277,6 +303,18 @@ const redes = data.redes.filter((x) => safeURL(x.url) !== null);
     margin: 0 0 22px;
     color: var(--c-muted);
     font-size: 0.9rem;
+  }
+
+  .lead-consent-note {
+    margin: 0 0 14px;
+    color: var(--c-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .lead-consent-note a {
+    color: var(--c-on-dark);
+    text-underline-offset: 4px;
   }
 
   .lead-form .form-label {

@@ -5,17 +5,59 @@ import Hero from '../components/Hero.astro';
 import Projects from '../components/Projects.astro';
 import Capabilities from '../components/Capabilities.astro';
 import WebValue from '../components/WebValue.astro';
+import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+
+const homeSchemas = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '¿Cuánto cuesta una página web o sistema a medida en México?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Los paquetes parten desde $5,600 + IVA MXN para presencia comercial con dominio y formulario, $10,300 MXN para aplicaciones con base de datos y acceso para tu equipo, y desde $15,500 + IVA MXN para sistemas empresariales a medida con hitos definidos.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿El sitio queda a mi nombre y sin rentas mensuales ocultas?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Sí. Tu dominio y repositorio se configuran bajo tu titularidad, y puedes operar sobre infraestructura serverless como Cloudflare Workers y Neon Postgres con costos iniciales mínimos o nulos según el tráfico.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Qué incluye el posicionamiento técnico en Google (SEO)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Cada proyecto incluye HTML semántico, estructura de encabezados limpia, URLs canónicas, sitemap.xml, Open Graph para compartir en WhatsApp y redes, datos estructurados JSON-LD y tiempos rápidos de carga móvil.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Cómo empezamos a trabajar y cuánto tarda el desarrollo?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Envías tu idea o documento (.pdf o .docx) desde el formulario de contacto o WhatsApp. Definimos el alcance por escrito, publico un entorno de pruebas para que valides avances y el tiempo promedio va de 1 a 4 semanas según complejidad.',
+        },
+      },
+    ],
+  },
+];
 ---
 
-<BaseLayout>
+<BaseLayout extraSchema={homeSchemas}>
   <Navbar />
   <main>
     <Hero />
     <Projects />
     <Capabilities />
     <WebValue />
+    <Faq />
     <Contact />
   </main>
   <Footer />

@@ -1,0 +1,127 @@
+---
+const faqs = [
+  {
+    q: '¿Cuánto cuesta una página web o sistema a medida en México?',
+    a: 'Los paquetes parten desde $5,600 + IVA MXN para presencia comercial con dominio y formulario, $10,300 MXN para aplicaciones con base de datos y acceso para tu equipo, y desde $15,500 + IVA MXN para sistemas empresariales a medida con hitos definidos.',
+  },
+  {
+    q: '¿El sitio queda a mi nombre y sin rentas mensuales ocultas?',
+    a: 'Sí. Tu dominio y repositorio se configuran bajo tu titularidad, y puedes operar sobre infraestructura serverless como Cloudflare Workers y Neon Postgres con costos iniciales mínimos o nulos según el tráfico.',
+  },
+  {
+    q: '¿Qué incluye el posicionamiento técnico en Google (SEO)?',
+    a: 'Cada proyecto incluye HTML semántico, estructura de encabezados limpia, URLs canónicas, sitemap.xml, Open Graph para compartir en WhatsApp y redes, datos estructurados JSON-LD y tiempos rápidos de carga móvil.',
+  },
+  {
+    q: '¿Cómo empezamos a trabajar y cuánto tarda el desarrollo?',
+    a: 'Envías tu idea o documento (.pdf o .docx) desde el formulario de contacto o WhatsApp. Definimos el alcance por escrito, publico un entorno de pruebas para que valides avances y el tiempo promedio va de 1 a 4 semanas según complejidad.',
+  },
+];
+---
+
+<section id="preguntas-frecuentes" class="scene-band-tight">
+  <div class="scene-shell faq-grid">
+    <div class="faq-intro">
+      <span class="faq-eyebrow">Preguntas frecuentes</span>
+      <h2>Respuestas claras antes de cotizar</h2>
+      <p>
+        Todo lo que necesitas saber sobre tiempos de entrega, propiedad del código y alcance técnico.
+      </p>
+      <a href="/servicios/" class="btn-ink-outline">Ver detalle de servicios</a>
+    </div>
+
+    <div class="faq-list">
+      {
+        faqs.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .faq-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--c-on-dark);
+    margin-bottom: 10px;
+  }
+
+  .faq-intro h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    max-width: 18ch;
+  }
+
+  .faq-intro p {
+    margin: 0 0 22px;
+    color: var(--c-muted);
+    max-width: 40ch;
+  }
+
+  .faq-list {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--c-line);
+  }
+
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 0;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--c-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--c-on-dark);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    margin: 0 0 18px;
+    color: var(--c-muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 64ch;
+  }
+
+  @media (max-width: 900px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

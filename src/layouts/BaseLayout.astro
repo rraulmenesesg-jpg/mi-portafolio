@@ -1,19 +1,28 @@
 ---
 import '../styles/main.css';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
   title?: string;
   description?: string;
   canonical?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
+  extraSchema?: Record<string, unknown>[];
 }
 
 const {
-  title = 'Raúl Meneses | Desarrollador de software',
-  description = 'Portafolio profesional de Raúl Meneses, desarrollador de software. Sitios web comerciales, sistemas a medida y aplicaciones en México.',
+  title = 'Desarrollo de Páginas Web y Sistemas a Medida en México | Raúl Meneses',
+  description = 'Diseño y desarrollo de sitios web comerciales, tiendas y sistemas web con base de datos en México. Cotiza tu proyecto desde $5,600 MXN.',
   canonical = 'https://raulmenesesdev.com/',
+  ogImage = 'https://raulmenesesdev.com/og-cover.png',
+  ogImageAlt = 'Raúl Meneses — Desarrollo de sitios web y sistemas a medida en México',
   noindex = false,
+  extraSchema = [],
 } = Astro.props;
+
+const pageWebUrl = canonical;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -25,8 +34,32 @@ const structuredData = {
       jobTitle: 'Desarrollador de software',
       url: 'https://raulmenesesdev.com/',
       description:
-        'Desarrollador de software enfocado en el desarrollo de aplicaciones y soluciones web.',
-      mainEntityOfPage: { '@id': 'https://raulmenesesdev.com/#webpage' },
+        'Desarrollador de software enfocado en sitios web comerciales y aplicaciones con base de datos en México.',
+      sameAs: [
+        'https://github.com/rraulmenesesg-jpg',
+        'https://www.linkedin.com/in/raul-meneses-2006-mx',
+      ],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': 'https://raulmenesesdev.com/#service',
+      name: 'Raúl Meneses | Desarrollo Web y Sistemas a Medida',
+      url: 'https://raulmenesesdev.com/',
+      image: ogImage,
+      description:
+        'Desarrollo de sitios web comerciales, posicionamiento SEO técnico y sistemas web con base de datos y autenticación en México.',
+      priceRange: '$5,600 - $15,500+ MXN',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Ciudad de México',
+        addressCountry: 'MX',
+      },
+      areaServed: {
+        '@type': 'Country',
+        name: 'México',
+      },
+      availableLanguage: ['es-MX', 'es'],
+      founder: { '@id': 'https://raulmenesesdev.com/#person' },
       sameAs: [
         'https://github.com/rraulmenesesg-jpg',
         'https://www.linkedin.com/in/raul-meneses-2006-mx',
@@ -36,21 +69,27 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': 'https://raulmenesesdev.com/#website',
       url: 'https://raulmenesesdev.com/',
-      name: 'Portafolio | Raúl Meneses',
+      name: 'Raúl Meneses | Desarrollo Web en México',
       inLanguage: 'es-MX',
       publisher: { '@id': 'https://raulmenesesdev.com/#person' },
     },
     {
       '@type': 'WebPage',
-      '@id': 'https://raulmenesesdev.com/#webpage',
-      url: 'https://raulmenesesdev.com/',
-      name: 'Raúl Meneses | Desarrollador de software',
-      description:
-        'Portafolio profesional de Raúl Meneses, desarrollador de software.',
+      '@id': `${pageWebUrl}#webpage`,
+      url: pageWebUrl,
+      name: title,
+      description,
       isPartOf: { '@id': 'https://raulmenesesdev.com/#website' },
-      mainEntity: { '@id': 'https://raulmenesesdev.com/#person' },
+      about: { '@id': 'https://raulmenesesdev.com/#service' },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogImage,
+        width: 1200,
+        height: 630,
+      },
       inLanguage: 'es-MX',
     },
+    ...extraSchema,
   ],
 };
 ---
@@ -62,7 +101,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <meta name="author" content="Raúl Meneses" />
     <meta name="theme-color" content="#101823" />
     <link rel="canonical" href={canonical} />
@@ -73,16 +112,19 @@ const structuredData = {
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
-    <meta property="og:site_name" content="Portafolio | Raúl Meneses" />
+    <meta property="og:site_name" content="Raúl Meneses | Desarrollo Web" />
     <meta property="og:title" content={title} />
-    <meta
-      property="og:description"
-      content="Sitios web comerciales, sistemas a medida y aplicaciones en México."
-    />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content="Proyectos, capacidades y contacto." />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -101,22 +143,35 @@ const structuredData = {
       name="google-site-verification"
       content="514rqcXLEg8HprQWQzifZyDHMGBMr0QLsX2IFDVGwNA"
     />
-    <script
-      is:inline
-      async
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-544PKJSF"
-    ></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
+      var savedConsent = null;
+      try {
+        savedConsent = localStorage.getItem('rm_cookie_consent');
+      } catch (e) {}
+      var grantedState = savedConsent === 'accepted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: grantedState,
+        ad_user_data: grantedState,
+        ad_personalization: grantedState,
+        analytics_storage: grantedState,
+        wait_for_update: 500,
+      });
       gtag('js', new Date());
     </script>
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-544PKJSF"
+    ></script>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <slot />
+    {!noindex && <CookieConsent />}
 
     <script>
       const header = document.querySelector('[data-site-header]');

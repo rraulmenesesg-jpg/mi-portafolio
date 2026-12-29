@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /acceso-rm
+Disallow: /acceso-rm/
+Disallow: /api/
 
 Sitemap: https://raulmenesesdev.com/sitemap.xml
