@@ -23,16 +23,16 @@
   },
   {
     "id": "calculadora-basica",
-    "titulo": "Calculadora Interactiva (Versión Beta)",
-    "descripcion": "Implementación de una calculadora básica utilizando JavaScript puro. Este proyecto demuestra habilidades en lógica de programación y manipulación del DOM. (En constante mejora y optimización).",
+    "titulo": "Calculadora Científica Interactiva",
+    "descripcion": "Calculadora científica en TypeScript con parser propio (shunting-yard), modos DEG/RAD/GRAD, trigonometría, logaritmos, memoria, atajos de teclado y cinta de historial reutilizable.",
     "imagen": "https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public//main/Raul-Meneses/index/calculadorabeta.png",
-    "alt": "Calculadora JavaScript",
+    "alt": "Calculadora Científica TypeScript",
     "badge": {
-      "texto": "JavaScript | Frontend",
+      "texto": "TypeScript | Astro | Parser",
       "clase": "bg-warning text-dark"
     },
     "demo": {
-      "url": "/hatml/calculadora-basica-beta.html",
+      "url": "/Proyectos/calculadora/",
       "texto": "Ver Demo",
       "disponible": true
     },
