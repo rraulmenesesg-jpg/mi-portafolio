@@ -45,17 +45,17 @@
   },
   {
     "id": "plantilla-salon-belleza",
-    "titulo": "Diseño y Maquetación con Bootstrap 5",
-    "descripcion": "Maquetación de una plantilla responsive utilizando el framework Bootstrap. Enfocado en buenas prácticas de diseño mobile-first y componentes reutilizables.",
-    "imagen": "https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public//main/Raul-Meneses/index/plantilla.png",
-    "alt": "Plantilla Web Bootstrap",
+    "titulo": "Maquetados Web por Giro Comercial (5 Demos)",
+    "descripcion": "Galería de 5 sitios comerciales interactivos para negocios en México (estética, barbería, consultorio médico/dental, cafetería con menú QR y taller automotriz), cada uno con identidad visual propia y agendado/cotizador real.",
+    "imagen": "/assets/demos/estetica-hero.jpg",
+    "alt": "Maquetados web comerciales para negocios en México",
     "badge": {
-      "texto": "HTML | CSS | Bootstrap",
+      "texto": "Astro | Screenhawk | 5 Giros",
       "clase": "bg-info"
     },
     "demo": {
-      "url": "/hatml/palantilla.html",
-      "texto": "Ver Demo",
+      "url": "/Proyectos/maquetados/",
+      "texto": "Ver Demos",
       "disponible": true
     },
     "repo": {

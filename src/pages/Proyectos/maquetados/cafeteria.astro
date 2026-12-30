@@ -1,0 +1,549 @@
+---
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+
+const menuItems = [
+  { id: 'flat-white', cat: 'cafe', name: 'Flat White Veracruz', price: 68, tag: 'Sin lactosa disp.', desc: 'Doble shot de espresso lavado de Coatepec con microespuma sedosa.' },
+  { id: 'cold-brew', cat: 'cafe', name: 'Cold Brew Naranja & Romero', price: 78, tag: 'Frío 18h', desc: 'Infusión lenta de grano altura con piel de naranja deshidratada.' },
+  { id: 'chilaquiles', cat: 'desayunos', name: 'Chilaquiles Rojos de Milpa', price: 145, tag: 'Favorito casa', desc: 'Totopo horneado en salsa tatemada, queso fresco, crema de rancho y aguacate.' },
+  { id: 'molletes', cat: 'desayunos', name: 'Molletes en Hogaza Masa Madre', price: 128, tag: 'Vegetariano', desc: 'Frijol ayocote negro, queso menonita gratinado y pico de gallo.' },
+  { id: 'concha', cat: 'pan', name: 'Concha de Vainilla de Papantla', price: 48, tag: 'Horno 8:00 AM', desc: 'Miga suave de mantequilla con costra crujiente de vainilla natural.' },
+  { id: 'rol-cardamomo', cat: 'pan', name: 'Rol de Cardamomo & Café', price: 62, tag: 'Recién salido', desc: 'Hojaldre fermentado 24 horas con glaseado ligero de piloncillo.' },
+];
+---
+
+<DemoLayout
+  title="Comal y Tueste — Cafetería & Menú QR | Demo Maquetado"
+  description="Maquetado comercial para cafetería y restaurante con menú digital QR ultra rápido, filtro por categorías y comanda interactiva de mesa."
+  canonical="https://raulmenesesdev.com/Proyectos/maquetados/cafeteria/"
+  ogImage="https://raulmenesesdev.com/assets/demos/cafeteria-hero.jpg"
+  themeColor="#FFE6C7"
+  fontsHref="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Red+Hat+Text:wght@400;500;600;700&display=swap"
+  demoLabel="Demo · Menú QR"
+  businessName="Comal y Tueste"
+  barTone="light"
+>
+  <div class="sp-page">
+    <header class="sp-header">
+      <div class="sp-shell sp-header-row">
+        <a href="#inicio" class="sp-brand">Comal &amp; Tueste</a>
+        <div class="sp-qr-pill">Menú QR · Mesa 04 · Coyoacán</div>
+        <a href="#comanda" class="sp-btn-dark">Ver mi pedido (<span id="sp-nav-count">0</span>)</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="sp-hero">
+        <div class="sp-shell sp-hero-grid">
+          <div class="sp-hero-copy">
+            <span class="sp-badge">Café de especialidad y desayuno desde las 8:00 h</span>
+            <h1>Escanea, elige tu desayuno y confirma directo a barra.</h1>
+            <p>
+              Menú digital optimizado para celular: carga al instante incluso con datos móviles y
+              calcula el total de tu mesa en tiempo real.
+            </p>
+            <div class="sp-hero-cta">
+              <a href="#menu" class="sp-btn-dark">Explorar carta</a>
+              <a href="#comanda" class="sp-btn-outline">Ir a comanda</a>
+            </div>
+          </div>
+
+          <figure class="sp-hero-media">
+            <img
+              src="/assets/demos/cafeteria-hero.jpg"
+              alt="Mesa de cafetería mexicana con latte art, concha artesanal y chilaquiles rojos"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="menu" class="sp-menu-section">
+        <div class="sp-shell sp-menu-layout">
+          <div>
+            <div class="sp-filter-bar" role="tablist" aria-label="Categorías del menú">
+              <button type="button" class="sp-tab" data-cat="all" aria-selected="true">Todo el menú</button>
+              <button type="button" class="sp-tab" data-cat="desayunos" aria-selected="false">Desayunos</button>
+              <button type="button" class="sp-tab" data-cat="cafe" aria-selected="false">Barra de café</button>
+              <button type="button" class="sp-tab" data-cat="pan" aria-selected="false">Panadería</button>
+            </div>
+
+            <div class="sp-cards" id="sp-menu-grid">
+              {
+                menuItems.map((item) => (
+                  <article class="sp-item-card" data-item-cat={item.cat}>
+                    <div class="sp-item-top">
+                      <span class="sp-item-tag">{item.tag}</span>
+                      <strong>${item.price} MXN</strong>
+                    </div>
+                    <h3>{item.name}</h3>
+                    <p>{item.desc}</p>
+                    <button
+                      type="button"
+                      class="sp-add-btn"
+                      data-add-id={item.id}
+                      data-add-name={item.name}
+                      data-add-price={String(item.price)}
+                    >
+                      + Agregar a mesa
+                    </button>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+
+          <aside id="comanda" class="sp-order-box" aria-label="Tu comanda de mesa">
+            <div class="sp-order-head">
+              <h2>Tu orden · Mesa 04</h2>
+              <button type="button" class="sp-clear-btn" id="sp-clear-order">Vaciar</button>
+            </div>
+
+            <p class="sp-order-empty" id="sp-order-empty">
+              Aún no agregas platillos o bebidas. Toca <strong>+ Agregar a mesa</strong> para probar
+              el resumen instantáneo.
+            </p>
+            <ul class="sp-order-list" id="sp-order-list"></ul>
+
+            <div class="sp-order-total">
+              <span>Total estimado</span>
+              <strong id="sp-order-total">$0 MXN</strong>
+            </div>
+
+            <button type="button" class="sp-btn-dark sp-btn-full" id="sp-send-order">
+              Confirmar orden a barra (demo)
+            </button>
+            <div class="sp-order-status" id="sp-order-status" role="status" aria-live="polite"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sp-footer">
+      <div class="sp-shell sp-footer-row">
+        <strong>Comal &amp; Tueste · Jardín Centenario 45, Coyoacán</strong>
+        <span>Demo menú QR por Raúl Meneses · <a href="/#contacto">Cotizar menú digital QR</a></span>
+      </div>
+    </footer>
+  </div>
+</DemoLayout>
+
+<script>
+  interface CartEntry {
+    id: string;
+    name: string;
+    price: number;
+    qty: number;
+  }
+
+  const cart = new Map<string, CartEntry>();
+  const navCount = document.getElementById('sp-nav-count');
+  const orderList = document.getElementById('sp-order-list');
+  const orderEmpty = document.getElementById('sp-order-empty');
+  const orderTotal = document.getElementById('sp-order-total');
+  const orderStatus = document.getElementById('sp-order-status');
+
+  function renderCart() {
+    let totalItems = 0;
+    let totalMxn = 0;
+    cart.forEach((e) => {
+      totalItems += e.qty;
+      totalMxn += e.qty * e.price;
+    });
+
+    if (navCount) navCount.textContent = String(totalItems);
+    if (orderTotal) orderTotal.textContent = `$${totalMxn} MXN`;
+    if (orderEmpty) orderEmpty.hidden = totalItems > 0;
+    if (!orderList) return;
+
+    orderList.textContent = '';
+    cart.forEach((entry) => {
+      const li = document.createElement('li');
+      li.className = 'sp-order-row';
+
+      const info = document.createElement('span');
+      info.textContent = `${entry.qty}× ${entry.name}`;
+
+      const price = document.createElement('strong');
+      price.textContent = `$${entry.qty * entry.price}`;
+
+      li.append(info, price);
+      orderList.append(li);
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.dataset.cat || 'all';
+      document.querySelectorAll('[data-cat]').forEach((t) => {
+        t.setAttribute('aria-selected', String(t === tab));
+      });
+      document.querySelectorAll<HTMLElement>('[data-item-cat]').forEach((card) => {
+        const show = cat === 'all' || card.dataset.itemCat === cat;
+        card.hidden = !show;
+      });
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-add-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.addId || '';
+      const name = btn.dataset.addName || '';
+      const price = Number(btn.dataset.addPrice || '0');
+      const existing = cart.get(id);
+      if (existing) existing.qty += 1;
+      else cart.set(id, { id, name, price, qty: 1 });
+      if (orderStatus) orderStatus.textContent = '';
+      renderCart();
+    });
+  });
+
+  document.getElementById('sp-clear-order')?.addEventListener('click', () => {
+    cart.clear();
+    if (orderStatus) orderStatus.textContent = '';
+    renderCart();
+  });
+
+  document.getElementById('sp-send-order')?.addEventListener('click', () => {
+    if (!orderStatus) return;
+    if (cart.size === 0) {
+      orderStatus.textContent = 'Agrega al menos un platillo o bebida antes de confirmar.';
+      return;
+    }
+    orderStatus.textContent = 'Orden enviada a barra (simulación lista para WhatsApp o comanda).';
+  });
+</script>
+
+<style>
+  :root {
+    --sp-orange: #ff8a3d;
+    --sp-cream: #ffe6c7;
+    --sp-card: #fff5e8;
+    --sp-aqua: #9fe3da;
+    --sp-ink: #2a0e07;
+    --sp-red: #9c1c06;
+    --sp-line: #e4c9a8;
+    --sp-text: 'Red Hat Text', system-ui, sans-serif;
+    --sp-display: 'Fraunces', Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--sp-cream);
+    color: var(--sp-ink);
+    font-family: var(--sp-text);
+    line-height: 1.5;
+  }
+
+  .sp-shell {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    padding-inline: clamp(18px, 4vw, 48px);
+  }
+
+  .sp-header {
+    background: var(--sp-card);
+    border-bottom: 1px solid var(--sp-line);
+  }
+
+  .sp-header-row {
+    padding-block: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .sp-brand {
+    font-family: var(--sp-display);
+    font-size: 1.35rem;
+    color: var(--sp-ink);
+    text-decoration: none;
+  }
+
+  .sp-qr-pill {
+    background: var(--sp-aqua);
+    color: var(--sp-ink);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .sp-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 27px;
+    border: 0;
+    background: var(--sp-ink);
+    color: var(--sp-card);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .sp-btn-full {
+    width: 100%;
+  }
+
+  .sp-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 27px;
+    border: 2px solid var(--sp-ink);
+    color: var(--sp-ink);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .sp-hero {
+    padding: clamp(36px, 6vw, 72px) 0;
+    background: var(--sp-orange);
+    border-bottom: 2px solid var(--sp-ink);
+  }
+
+  .sp-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+  }
+
+  .sp-badge {
+    display: inline-block;
+    background: var(--sp-cream);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .sp-hero h1 {
+    font-family: var(--sp-display);
+    margin: 0 0 14px;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.06;
+  }
+
+  .sp-hero p {
+    margin: 0 0 22px;
+    max-width: 46ch;
+    font-weight: 500;
+  }
+
+  .sp-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sp-hero-media {
+    margin: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2px solid var(--sp-ink);
+    background: var(--sp-card);
+  }
+
+  .sp-hero-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sp-menu-section {
+    padding: clamp(44px, 6vw, 72px) 0;
+  }
+
+  .sp-menu-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.75fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .sp-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .sp-tab {
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--sp-ink);
+    background: transparent;
+    color: var(--sp-ink);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+
+  .sp-tab[aria-selected='true'] {
+    background: var(--sp-ink);
+    color: var(--sp-card);
+  }
+
+  .sp-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .sp-item-card {
+    background: var(--sp-card);
+    border: 1px solid var(--sp-line);
+    border-radius: 17px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sp-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sp-item-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--sp-red);
+  }
+
+  .sp-item-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .sp-item-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #5c372c;
+  }
+
+  .sp-add-btn {
+    margin-top: auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--sp-ink);
+    background: var(--sp-cream);
+    color: var(--sp-ink);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .sp-add-btn:hover {
+    background: var(--sp-ink);
+    color: var(--sp-card);
+  }
+
+  .sp-order-box {
+    background: var(--sp-card);
+    border: 2px solid var(--sp-ink);
+    border-radius: 20px;
+    padding: 20px;
+    position: sticky;
+    top: 16px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .sp-order-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sp-order-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .sp-clear-btn {
+    border: 0;
+    background: transparent;
+    color: var(--sp-red);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .sp-order-empty {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #5c372c;
+  }
+
+  .sp-order-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  :global(.sp-order-row) {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    border-bottom: 1px dashed var(--sp-line);
+    padding-bottom: 6px;
+  }
+
+  .sp-order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 2px solid var(--sp-ink);
+    padding-top: 12px;
+    font-size: 1.05rem;
+  }
+
+  .sp-order-status {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--sp-red);
+  }
+
+  .sp-footer {
+    border-top: 1px solid var(--sp-line);
+    background: var(--sp-card);
+    padding: 22px 0;
+    font-size: 0.86rem;
+  }
+
+  .sp-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 920px) {
+    .sp-hero-grid,
+    .sp-menu-layout,
+    .sp-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .sp-order-box {
+      position: static;
+    }
+  }
+</style>

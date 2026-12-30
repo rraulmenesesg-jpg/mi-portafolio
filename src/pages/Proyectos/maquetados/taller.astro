@@ -1,0 +1,585 @@
+---
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+
+const packages = [
+  {
+    id: 'afinacion',
+    km: '10,000 km',
+    name: 'Servicio Menor & Escáner OBD-II',
+    basePrice: 1450,
+    tasks: ['Cambio de aceite sintético + filtro', 'Lectura electrónica de códigos', 'Revisión de frenos y suspensión'],
+  },
+  {
+    id: 'frenos',
+    km: '30,000 km',
+    name: 'Frenos, Discos y Líquido DOT-4',
+    basePrice: 2680,
+    tasks: ['Balatas cerámicas delanteras', 'Rectificado de discos', 'Purga completa de sistema hidráulico'],
+  },
+  {
+    id: 'mayor',
+    km: '60,000 km',
+    name: 'Afinación Mayor & Banda / Bujías',
+    basePrice: 3890,
+    tasks: ['Bujías de iridio + filtros aire/cabina', 'Limpieza cuerpo de aceleración', 'Prueba de batería y alternador'],
+  },
+];
+---
+
+<DemoLayout
+  title="Taller Norte — Servicio Automotriz y Diagnóstico | Demo Maquetado"
+  description="Maquetado técnico industrial con tokens Screenhawk Boot Bench para taller automotriz: estimador por kilometraje y recepción rápida de vehículo."
+  canonical="https://raulmenesesdev.com/Proyectos/maquetados/taller/"
+  ogImage="https://raulmenesesdev.com/assets/demos/taller-hero.jpg"
+  themeColor="#142C23"
+  fontsHref="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap"
+  demoLabel="Demo · Taller Automotriz"
+  businessName="Taller Norte"
+  barTone="dark"
+>
+  <div class="bb-page">
+    <header class="bb-header">
+      <div class="bb-shell bb-header-row">
+        <a href="#inicio" class="bb-brand">TALLER NORTE · MECÁNICA &amp; DIAGNÓSTICO</a>
+        <nav class="bb-nav" aria-label="Navegación taller">
+          <a href="#paquetes">Kilometraje</a>
+          <a href="#cotizador">Cotizador</a>
+        </nav>
+        <a href="#cotizador" class="bb-btn-rust">Agendar revisión</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="bb-hero">
+        <div class="bb-shell bb-hero-grid">
+          <div>
+            <span class="bb-tag">DIAGNÓSTICO DOCUMENTADO ANTES DE TOCAR UNA PIEZA</span>
+            <h1>Mantenimiento automotriz por kilometraje, con orden y costo por escrito.</h1>
+            <p>
+              Enviamos fotos y lectura de escáner a tu WhatsApp antes de autorizar cualquier cambio
+              de refacción. Garantía de 90 días en mano de obra.
+            </p>
+            <div class="bb-cta">
+              <a href="#cotizador" class="bb-btn-pine">Calcular mi servicio</a>
+              <a href="#paquetes" class="bb-btn-outline">Ver checklist</a>
+            </div>
+          </div>
+
+          <figure class="bb-hero-media">
+            <img
+              src="/assets/demos/taller-hero.jpg"
+              alt="Taller automotriz limpio con escáner digital junto a motor moderno"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="paquetes" class="bb-band-canvas">
+        <div class="bb-shell">
+          <div class="bb-head">
+            <span class="bb-tag bb-tag--rust">CHECKLIST POR KILOMETRAJE</span>
+            <h2>Planes de taller claros</h2>
+          </div>
+
+          <div class="bb-grid-3">
+            {
+              packages.map((p) => (
+                <article class="bb-card">
+                  <div class="bb-card-head">
+                    <span class="bb-km">{p.km}</span>
+                    <strong>Desde ${p.basePrice.toLocaleString('es-MX')} MXN</strong>
+                  </div>
+                  <h3>{p.name}</h3>
+                  <ul>
+                    {p.tasks.map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    class="bb-select-pkg"
+                    data-pkg-price={String(p.basePrice)}
+                    data-pkg-name={p.name}
+                  >
+                    Cargar en cotizador
+                  </button>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="cotizador" class="bb-section">
+        <div class="bb-shell bb-calc-grid">
+          <div>
+            <span class="bb-tag bb-tag--rust">ESTIMADOR RÁPIDO</span>
+            <h2>Calcula tu mantenimiento aproximado</h2>
+            <p class="bb-muted">
+              Selecciona cilindrada y paquete base para recibir un estimado antes de llevar tu unidad
+              a bahía de recepción.
+            </p>
+          </div>
+
+          <form class="bb-form" id="taller-form">
+            <div class="bb-field">
+              <label for="tl-pkg">1. Servicio base</label>
+              <select id="tl-pkg">
+                {
+                  packages.map((p) => (
+                    <option value={String(p.basePrice)} data-label={p.name}>
+                      {p.name} (${p.basePrice.toLocaleString('es-MX')} MXN)
+                    </option>
+                  ))
+                }
+              </select>
+            </div>
+
+            <div class="bb-field-row">
+              <div class="bb-field">
+                <label for="tl-cyl">2. Motor</label>
+                <select id="tl-cyl">
+                  <option value="1">4 cilindros (base)</option>
+                  <option value="1.25">6 cilindros / Turbo (+25%)</option>
+                  <option value="1.45">8 cilindros / SUV (+45%)</option>
+                </select>
+              </div>
+              <div class="bb-field">
+                <label for="tl-car">3. Marca, modelo y año</label>
+                <input id="tl-car" type="text" placeholder="Ej. Mazda 3 2021" required minlength="3" />
+              </div>
+            </div>
+
+            <label class="bb-check">
+              <input type="checkbox" id="tl-scanner" checked />
+              <span>Incluir reporte completo de escáner OBD-II ($0 con paquete)</span>
+            </label>
+
+            <div class="bb-estimate-bar">
+              <span>Estimado total</span>
+              <strong id="tl-total">$1,450 MXN</strong>
+            </div>
+
+            <div id="tl-status" class="bb-status" role="status" aria-live="polite"></div>
+
+            <button type="submit" class="bb-btn-pine bb-btn-full">
+              Generar orden previa (demo)
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bb-footer">
+      <div class="bb-shell bb-footer-row">
+        <strong>Taller Norte · Zona Industrial Naucalpan / Norte CDMX</strong>
+        <span>Demo comercial diseñada por Raúl Meneses · <a href="/#contacto">Cotizar web para taller</a></span>
+      </div>
+    </footer>
+  </div>
+</DemoLayout>
+
+<script>
+  const pkgSelect = document.getElementById('tl-pkg') as HTMLSelectElement | null;
+  const cylSelect = document.getElementById('tl-cyl') as HTMLSelectElement | null;
+  const carInput = document.getElementById('tl-car') as HTMLInputElement | null;
+  const totalEl = document.getElementById('tl-total');
+  const statusEl = document.getElementById('tl-status');
+  const form = document.getElementById('taller-form') as HTMLFormElement | null;
+
+  function recalc() {
+    if (!pkgSelect || !cylSelect || !totalEl) return;
+    const base = Number(pkgSelect.value || '0');
+    const mult = Number(cylSelect.value || '1');
+    const total = Math.round((base * mult) / 10) * 10;
+    totalEl.textContent = `$${total.toLocaleString('es-MX')} MXN`;
+    return total;
+  }
+
+  pkgSelect?.addEventListener('change', recalc);
+  cylSelect?.addEventListener('change', recalc);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-pkg-price]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (pkgSelect && btn.dataset.pkgPrice) {
+        pkgSelect.value = btn.dataset.pkgPrice;
+        recalc();
+      }
+      document.getElementById('cotizador')?.scrollIntoView({ behavior: 'smooth' });
+      carInput?.focus();
+    });
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!statusEl || !pkgSelect || !carInput) return;
+    const car = carInput.value.trim();
+    if (car.length < 3) return;
+    const pkgLabel = pkgSelect.options[pkgSelect.selectedIndex]?.text || '';
+    const total = recalc();
+    statusEl.textContent = `Orden previa (demo): ${car} · ${pkgLabel} -> Estimado $${total?.toLocaleString('es-MX')} MXN.`;
+    statusEl.classList.add('is-visible');
+  });
+
+  recalc();
+</script>
+
+<style>
+  :root {
+    --bb-pine: #195747;
+    --bb-deep: #142c23;
+    --bb-oat: #f5f2e8;
+    --bb-canvas: #fbfaf5;
+    --bb-graphite: #222b23;
+    --bb-lichen: #dce8b6;
+    --bb-rust: #9f422c;
+    --bb-line: #d8d3c4;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-display: 'Barlow Semi Condensed', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bb-oat);
+    color: var(--bb-graphite);
+    font-family: var(--font-body);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .bb-shell {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    padding-inline: clamp(18px, 4vw, 48px);
+  }
+
+  .bb-header {
+    background: var(--bb-deep);
+    color: var(--bb-oat);
+  }
+
+  .bb-header-row {
+    padding-block: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .bb-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+    color: var(--bb-oat);
+    text-decoration: none;
+  }
+
+  .bb-nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  .bb-nav a {
+    color: var(--bb-lichen);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+
+  .bb-btn-pine,
+  .bb-btn-rust {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .bb-btn-pine {
+    background: var(--bb-pine);
+    color: #ffffff;
+  }
+
+  .bb-btn-rust {
+    background: var(--bb-rust);
+    color: #ffffff;
+  }
+
+  .bb-btn-full {
+    width: 100%;
+  }
+
+  .bb-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 3px;
+    border: 1px solid var(--bb-pine);
+    color: var(--bb-pine);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .bb-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--bb-pine);
+    margin-bottom: 10px;
+  }
+
+  .bb-tag--rust {
+    color: var(--bb-rust);
+  }
+
+  .bb-hero {
+    padding: clamp(40px, 6vw, 76px) 0;
+  }
+
+  .bb-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(24px, 5vw, 52px);
+    align-items: center;
+  }
+
+  .bb-hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    line-height: 1.04;
+  }
+
+  .bb-hero p {
+    margin: 0 0 24px;
+    max-width: 48ch;
+  }
+
+  .bb-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .bb-hero-media {
+    margin: 0;
+    border: 2px solid var(--bb-deep);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--bb-canvas);
+  }
+
+  .bb-hero-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bb-band-canvas {
+    background: var(--bb-canvas);
+    border-top: 1px solid var(--bb-line);
+    border-bottom: 1px solid var(--bb-line);
+    padding: clamp(44px, 6vw, 72px) 0;
+  }
+
+  .bb-section {
+    padding: clamp(44px, 6vw, 72px) 0;
+  }
+
+  .bb-head {
+    margin-bottom: 24px;
+  }
+
+  .bb-head h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+  }
+
+  .bb-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .bb-card {
+    background: var(--bb-oat);
+    border: 1px solid var(--bb-line);
+    border-top: 3px solid var(--bb-pine);
+    border-radius: 2px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bb-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.86rem;
+  }
+
+  .bb-km {
+    background: var(--bb-lichen);
+    color: var(--bb-deep);
+    padding: 2px 8px;
+    font-weight: 700;
+  }
+
+  .bb-card h3 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .bb-card ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+
+  .bb-select-pkg {
+    margin-top: auto;
+    padding: 9px 14px;
+    border: 1px solid var(--bb-pine);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--bb-pine);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bb-select-pkg:hover {
+    background: var(--bb-pine);
+    color: #ffffff;
+  }
+
+  .bb-calc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .bb-calc-grid h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+  }
+
+  .bb-muted {
+    margin: 0;
+    color: #4b554c;
+  }
+
+  .bb-form {
+    background: var(--bb-canvas);
+    border: 1px solid var(--bb-line);
+    border-radius: 2px;
+    padding: 22px;
+    display: grid;
+    gap: 16px;
+  }
+
+  .bb-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .bb-field label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .bb-field select,
+  .bb-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 2px;
+    border: 1px solid var(--bb-line);
+    background: #ffffff;
+    color: var(--bb-graphite);
+    font-family: var(--font-body);
+    font-size: 0.94rem;
+  }
+
+  .bb-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+
+  .bb-estimate-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 14px;
+    background: var(--bb-lichen);
+    color: var(--bb-deep);
+    font-size: 1.05rem;
+  }
+
+  .bb-status {
+    display: none;
+    padding: 10px 14px;
+    border-left: 3px solid var(--bb-pine);
+    background: var(--bb-oat);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .bb-status.is-visible {
+    display: block;
+  }
+
+  .bb-footer {
+    background: var(--bb-deep);
+    color: var(--bb-oat);
+    padding: 22px 0;
+    font-size: 0.86rem;
+  }
+
+  .bb-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .bb-footer a {
+    color: var(--bb-lichen);
+  }
+
+  @media (max-width: 900px) {
+    .bb-hero-grid,
+    .bb-grid-3,
+    .bb-calc-grid,
+    .bb-field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

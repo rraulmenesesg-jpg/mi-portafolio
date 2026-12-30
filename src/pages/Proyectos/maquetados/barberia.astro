@@ -1,0 +1,697 @@
+---
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+
+const barbers = [
+  { id: 'mateo', name: 'Mateo R.', specialty: 'Fades & navaja clásica', slots: ['11:00', '12:30', '16:00', '18:30'] },
+  { id: 'emiliano', name: 'Emiliano V.', specialty: 'Diseño de barba & ritual toalla', slots: ['10:30', '13:00', '17:00', '19:30'] },
+  { id: 'ivan', name: 'Iván G.', specialty: 'Tijera clásica & texturizado', slots: ['11:30', '14:00', '16:30', '19:00'] },
+];
+
+const services = [
+  { id: 'corte', name: 'Corte de Precisión', duration: '45 min', price: 320, desc: 'Asesoría de cráneo, lavado previo y perfilado limpio con navaja.' },
+  { id: 'barba', name: 'Ritual de Barba con Toalla Caliente', duration: '35 min', price: 260, desc: 'Aceite esencial de cedro, vapor, navaja tradicional y bálsamo frío.' },
+  { id: 'combo', name: 'Servicio Completo (Corte + Barba)', duration: '75 min', price: 520, desc: 'La sesión completa de la casa con café americano o espresso incluido.' },
+  { id: 'ceja', name: 'Perfilado & Limpieza Facial Rápida', duration: '25 min', price: 210, desc: 'Exfoliación de carbón suave y definición discreta de contorno.' },
+];
+---
+
+<DemoLayout
+  title="Navaja & Oficio — Barbería en Narvarte | Demo Maquetado"
+  description="Maquetado comercial de barbería con estética oscura Screenhawk Twin Shock, tarifario transparente y reservador interactivo por barbero y turno."
+  canonical="https://raulmenesesdev.com/Proyectos/maquetados/barberia/"
+  ogImage="https://raulmenesesdev.com/assets/demos/barberia-hero.jpg"
+  themeColor="#0D0E12"
+  fontsHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap"
+  demoLabel="Demo · Barbería"
+  businessName="Navaja & Oficio"
+  barTone="dark"
+>
+  <div class="ts-page">
+    <header class="ts-header">
+      <div class="ts-shell ts-header-row">
+        <a href="#inicio" class="ts-brand">NAVAJA<span>&amp;</span>OFICIO</a>
+        <nav class="ts-nav" aria-label="Navegación barbería">
+          <a href="#servicios">Tarifario</a>
+          <a href="#barberos">Barberos</a>
+          <a href="#reservar">Turnos</a>
+        </nav>
+        <a href="#reservar" class="ts-btn-cobalt">Agendar sillón</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="ts-hero">
+        <div class="ts-shell ts-hero-grid">
+          <div class="ts-hero-copy">
+            <span class="ts-mono-tag">NARVARTE PONIENTE · MAR–DOM 10:00–20:30</span>
+            <h1>Corte limpio, toalla caliente y puntualidad sin fila.</h1>
+            <p>
+              Reserva tu silla directo con tu barbero de confianza en tres toques. Precios claros
+              en mostrador y confirmación inmediata por WhatsApp.
+            </p>
+            <div class="ts-hero-cta">
+              <a href="#reservar" class="ts-btn-cobalt">Elegir barbero y hora</a>
+              <a href="#servicios" class="ts-btn-bone-outline">Ver tarifas</a>
+            </div>
+          </div>
+
+          <figure class="ts-hero-media">
+            <img
+              src="/assets/demos/barberia-hero.jpg"
+              alt="Interior de barbería clásica en tonos oscuros con sillón de piel y navaja sobre piedra"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="servicios" class="ts-section ts-bone-band">
+        <div class="ts-shell">
+          <div class="ts-section-head">
+            <span class="ts-mono-tag ts-mono-tag--dark">TARIFARIO TRANSPARENTE</span>
+            <h2>Servicios de silla</h2>
+          </div>
+
+          <div class="ts-ledger">
+            {
+              services.map((srv, idx) => (
+                <article class="ts-ledger-row">
+                  <span class="ts-idx">0{idx + 1}</span>
+                  <div>
+                    <h3>{srv.name}</h3>
+                    <p>{srv.desc}</p>
+                  </div>
+                  <div class="ts-ledger-meta">
+                    <span class="ts-dur">{srv.duration}</span>
+                    <strong class="ts-price">${srv.price} MXN</strong>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="barberos" class="ts-section ts-night-band">
+        <div class="ts-shell">
+          <div class="ts-section-head">
+            <span class="ts-mono-tag">EQUIPO EN SILLA</span>
+            <h2>Conoce a quien te atiende</h2>
+          </div>
+
+          <div class="ts-barber-grid">
+            {
+              barbers.map((b) => (
+                <article class="ts-barber-card">
+                  <span class="ts-mono-tag">{b.slots.length} turnos hoy</span>
+                  <h3>{b.name}</h3>
+                  <p>{b.specialty}</p>
+                  <div class="ts-slot-preview">
+                    {b.slots.map((s) => (
+                      <span>{s}</span>
+                    ))}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="reservar" class="ts-section ts-booking-band">
+        <div class="ts-shell ts-booking-grid">
+          <div class="ts-booking-copy">
+            <span class="ts-mono-tag">RESERVA DIRECTA</span>
+            <h2>Aparta tu lugar sin esperar en recepción.</h2>
+            <p>
+              Elige servicio, barbero y horario disponible. Al confirmar se genera el resumen listo
+              para enviarlo a recepción por WhatsApp.
+            </p>
+            <dl class="ts-hours">
+              <div>
+                <dt>Dirección</dt>
+                <dd>Av. Universidad 214, Narvarte Poniente, CDMX</dd>
+              </div>
+              <div>
+                <dt>Horario</dt>
+                <dd>Martes a Domingo · 10:00 a 20:30 h</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="ts-booking-form" id="barber-booking-form">
+            <div class="ts-field">
+              <label for="barb-srv">1. Servicio</label>
+              <select id="barb-srv" name="servicio">
+                {
+                  services.map((s) => (
+                    <option value={`${s.name} ($${s.price} MXN)`}>
+                      {s.name} — ${s.price} MXN ({s.duration})
+                    </option>
+                  ))
+                }
+              </select>
+            </div>
+
+            <div class="ts-field">
+              <span class="ts-label">2. Barbero</span>
+              <div class="ts-pill-group" role="group" aria-label="Elegir barbero">
+                {
+                  barbers.map((b, i) => (
+                    <button
+                      type="button"
+                      class="ts-pick-btn"
+                      data-barber={b.name}
+                      data-slots={JSON.stringify(b.slots)}
+                      aria-pressed={i === 0 ? 'true' : 'false'}
+                    >
+                      {b.name}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="ts-field">
+              <span class="ts-label">3. Horario disponible</span>
+              <div class="ts-pill-group" id="barb-slots" role="group" aria-label="Elegir horario">
+                {
+                  barbers[0].slots.map((slot, i) => (
+                    <button
+                      type="button"
+                      class="ts-slot-btn"
+                      data-slot={slot}
+                      aria-pressed={i === 0 ? 'true' : 'false'}
+                    >
+                      {slot}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="ts-field">
+              <label for="barb-name">4. Tu nombre</label>
+              <input id="barb-name" type="text" placeholder="Ej. Diego Morales" required minlength="2" />
+            </div>
+
+            <div class="ts-summary" id="barb-summary" role="status" aria-live="polite"></div>
+
+            <button type="submit" class="ts-btn-cobalt ts-btn-full">
+              Generar pase de turno
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ts-footer">
+      <div class="ts-shell ts-footer-row">
+        <strong>NAVAJA &amp; OFICIO · Narvarte, CDMX</strong>
+        <span>Demo comercial diseñada por Raúl Meneses · <a href="/#contacto">Cotizar web para barbería</a></span>
+      </div>
+    </footer>
+  </div>
+</DemoLayout>
+
+<script>
+  const form = document.getElementById('barber-booking-form') as HTMLFormElement | null;
+  const serviceSelect = document.getElementById('barb-srv') as HTMLSelectElement | null;
+  const nameInput = document.getElementById('barb-name') as HTMLInputElement | null;
+  const slotsWrap = document.getElementById('barb-slots');
+  const summaryEl = document.getElementById('barb-summary');
+
+  let selectedBarber = 'Mateo R.';
+  let selectedSlot = '11:00';
+
+  function bindSlotButtons() {
+    slotsWrap?.querySelectorAll<HTMLButtonElement>('[data-slot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSlot = btn.dataset.slot || selectedSlot;
+        slotsWrap.querySelectorAll('[data-slot]').forEach((other) => {
+          other.setAttribute('aria-pressed', String(other === btn));
+        });
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-barber]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedBarber = btn.dataset.barber || selectedBarber;
+      document.querySelectorAll('[data-barber]').forEach((other) => {
+        other.setAttribute('aria-pressed', String(other === btn));
+      });
+      const slots = JSON.parse(btn.dataset.slots || '[]') as string[];
+      if (slotsWrap && slots.length > 0) {
+        slotsWrap.textContent = '';
+        selectedSlot = slots[0];
+        slots.forEach((s, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ts-slot-btn';
+          b.dataset.slot = s;
+          b.textContent = s;
+          b.setAttribute('aria-pressed', String(idx === 0));
+          slotsWrap.append(b);
+        });
+        bindSlotButtons();
+      }
+    });
+  });
+
+  bindSlotButtons();
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!summaryEl || !serviceSelect || !nameInput) return;
+    const client = nameInput.value.trim();
+    if (client.length < 2) {
+      summaryEl.textContent = 'Escribe tu nombre para generar el pase.';
+      summaryEl.classList.add('is-visible');
+      return;
+    }
+    const text = `Turno listo (demo): ${client} · ${serviceSelect.value} · Barbero ${selectedBarber} a las ${selectedSlot} h.`;
+    summaryEl.textContent = text;
+    summaryEl.classList.add('is-visible');
+  });
+</script>
+
+<style>
+  :root {
+    --ts-cobalt: #2440f0;
+    --ts-cobalt-deep: #1a2fb8;
+    --ts-cobalt-hi: #8fa2ff;
+    --ts-night: #0d0e12;
+    --ts-night-2: #17181e;
+    --ts-night-line: #34363f;
+    --ts-bone: #f3f0e9;
+    --ts-paper: #fbfaf6;
+    --ts-line: #d9d4c8;
+    --ts-grey: #6e6b64;
+    --ts-font: 'Bricolage Grotesque', system-ui, sans-serif;
+    --ts-mono: 'DM Mono', ui-monospace, monospace;
+    --ts-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ts-night);
+    color: var(--ts-bone);
+    font-family: var(--ts-font);
+    line-height: 1.5;
+  }
+
+  .ts-shell {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+
+  .ts-header {
+    border-bottom: 1px solid var(--ts-night-line);
+    background: var(--ts-night);
+  }
+
+  .ts-header-row {
+    padding-block: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .ts-brand {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-size: 1.2rem;
+    color: var(--ts-bone);
+    text-decoration: none;
+  }
+
+  .ts-brand span {
+    color: var(--ts-cobalt-hi);
+    margin-inline: 2px;
+  }
+
+  .ts-nav {
+    display: flex;
+    gap: 24px;
+  }
+
+  .ts-nav a {
+    color: #b7b5ae;
+    text-decoration: none;
+    font-size: 0.94rem;
+  }
+
+  .ts-nav a:hover {
+    color: var(--ts-bone);
+  }
+
+  .ts-btn-cobalt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: 1px solid var(--ts-cobalt);
+    border-radius: 3px;
+    background: var(--ts-cobalt);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms var(--ts-ease);
+  }
+
+  .ts-btn-cobalt:hover {
+    background: var(--ts-cobalt-deep);
+  }
+
+  .ts-btn-full {
+    width: 100%;
+  }
+
+  .ts-btn-bone-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: 1px solid var(--ts-night-line);
+    border-radius: 3px;
+    color: var(--ts-bone);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .ts-mono-tag {
+    display: inline-block;
+    font-family: var(--ts-mono);
+    font-size: 0.76rem;
+    color: var(--ts-cobalt-hi);
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+
+  .ts-mono-tag--dark {
+    color: var(--ts-cobalt);
+  }
+
+  .ts-hero {
+    padding: clamp(44px, 7vw, 88px) 0;
+    border-bottom: 1px solid var(--ts-night-line);
+  }
+
+  .ts-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 5vw, 56px);
+    align-items: center;
+  }
+
+  .ts-hero h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2.2rem, 4.6vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .ts-hero p {
+    margin: 0 0 26px;
+    color: #b7b5ae;
+    max-width: 48ch;
+  }
+
+  .ts-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ts-hero-media {
+    margin: 0;
+    border: 1px solid var(--ts-night-line);
+    border-left: 6px solid var(--ts-cobalt);
+    overflow: hidden;
+    background: var(--ts-night-2);
+  }
+
+  .ts-hero-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ts-section {
+    padding: clamp(52px, 6vw, 84px) 0;
+  }
+
+  .ts-bone-band {
+    background: var(--ts-bone);
+    color: var(--ts-night);
+  }
+
+  .ts-section-head {
+    margin-bottom: 28px;
+  }
+
+  .ts-section-head h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+    letter-spacing: -0.03em;
+  }
+
+  .ts-ledger {
+    border-bottom: 1px solid var(--ts-line);
+  }
+
+  .ts-ledger-row {
+    border-top: 1px solid var(--ts-line);
+    padding: 20px 0;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 12px 24px;
+    align-items: baseline;
+  }
+
+  .ts-idx {
+    font-family: var(--ts-mono);
+    font-size: 0.85rem;
+    color: var(--ts-cobalt);
+  }
+
+  .ts-ledger-row h3 {
+    margin: 0 0 4px;
+    font-size: 1.2rem;
+  }
+
+  .ts-ledger-row p {
+    margin: 0;
+    color: var(--ts-grey);
+    font-size: 0.94rem;
+    max-width: 60ch;
+  }
+
+  .ts-ledger-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    font-family: var(--ts-mono);
+  }
+
+  .ts-dur {
+    font-size: 0.8rem;
+    color: var(--ts-grey);
+  }
+
+  .ts-price {
+    font-size: 1.08rem;
+    color: var(--ts-night);
+  }
+
+  .ts-night-band {
+    background: var(--ts-night-2);
+    border-top: 1px solid var(--ts-night-line);
+    border-bottom: 1px solid var(--ts-night-line);
+  }
+
+  .ts-barber-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ts-barber-card {
+    background: var(--ts-night);
+    border: 1px solid var(--ts-night-line);
+    padding: 22px;
+  }
+
+  .ts-barber-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+  }
+
+  .ts-barber-card p {
+    margin: 0 0 16px;
+    color: #b7b5ae;
+    font-size: 0.92rem;
+  }
+
+  .ts-slot-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--ts-mono);
+    font-size: 0.78rem;
+  }
+
+  .ts-slot-preview span {
+    border: 1px solid var(--ts-night-line);
+    padding: 3px 8px;
+    color: var(--ts-bone);
+  }
+
+  .ts-booking-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 5vw, 56px);
+    align-items: start;
+  }
+
+  .ts-booking-copy h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+  }
+
+  .ts-booking-copy p {
+    margin: 0 0 24px;
+    color: #b7b5ae;
+  }
+
+  .ts-hours {
+    margin: 0;
+    border-bottom: 1px solid var(--ts-night-line);
+  }
+
+  .ts-hours > div {
+    border-top: 1px solid var(--ts-night-line);
+    padding: 12px 0;
+  }
+
+  .ts-hours dt {
+    font-family: var(--ts-mono);
+    font-size: 0.76rem;
+    color: var(--ts-cobalt-hi);
+  }
+
+  .ts-hours dd {
+    margin: 4px 0 0;
+    color: var(--ts-bone);
+  }
+
+  .ts-booking-form {
+    background: var(--ts-night-2);
+    border: 1px solid var(--ts-night-line);
+    padding: 24px;
+    display: grid;
+    gap: 18px;
+  }
+
+  .ts-field label,
+  .ts-label {
+    display: block;
+    font-family: var(--ts-mono);
+    font-size: 0.78rem;
+    color: var(--ts-cobalt-hi);
+    margin-bottom: 8px;
+  }
+
+  .ts-field select,
+  .ts-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 3px;
+    border: 1px solid var(--ts-night-line);
+    background: var(--ts-night);
+    color: var(--ts-bone);
+    font-family: var(--ts-font);
+    font-size: 0.95rem;
+  }
+
+  .ts-pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ts-pick-btn,
+  :global(.ts-slot-btn) {
+    padding: 8px 13px;
+    border-radius: 3px;
+    border: 1px solid var(--ts-night-line);
+    background: var(--ts-night);
+    color: var(--ts-bone);
+    font-family: var(--ts-mono);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .ts-pick-btn[aria-pressed='true'],
+  :global(.ts-slot-btn[aria-pressed='true']) {
+    background: var(--ts-cobalt);
+    border-color: var(--ts-cobalt);
+    color: #ffffff;
+  }
+
+  .ts-summary {
+    display: none;
+    padding: 12px 14px;
+    border-left: 3px solid var(--ts-cobalt-hi);
+    background: var(--ts-night);
+    font-family: var(--ts-mono);
+    font-size: 0.84rem;
+    color: var(--ts-bone);
+  }
+
+  .ts-summary.is-visible {
+    display: block;
+  }
+
+  .ts-footer {
+    border-top: 1px solid var(--ts-night-line);
+    padding: 24px 0;
+    font-size: 0.86rem;
+    color: #b7b5ae;
+  }
+
+  .ts-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ts-footer a {
+    color: var(--ts-cobalt-hi);
+  }
+
+  @media (max-width: 900px) {
+    .ts-hero-grid,
+    .ts-barber-grid,
+    .ts-booking-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ts-ledger-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>

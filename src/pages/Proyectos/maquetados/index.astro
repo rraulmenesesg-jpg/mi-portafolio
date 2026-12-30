@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Contact from '../../../components/Contact.astro';
+import Footer from '../../../components/Footer.astro';
+import { maquetados } from '../../../data/maquetados';
+
+const hubSchema = [
+  {
+    '@type': 'CollectionPage',
+    name: 'Galería de Maquetados Web por Giro Comercial | Raúl Meneses',
+    url: 'https://raulmenesesdev.com/Proyectos/maquetados/',
+    hasPart: maquetados.map((d) => ({
+      '@type': 'WebPage',
+      name: `${d.businessName} — ${d.vertical}`,
+      url: `https://raulmenesesdev.com${d.url}`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Maquetados Web Comerciales por Giro en México | Raúl Meneses"
+  description="Explora 5 maquetados interactivos diseñados a medida para negocios locales en México: estética, barbería, consultorio dental, cafetería QR y taller automotriz."
+  canonical="https://raulmenesesdev.com/Proyectos/maquetados/"
+  extraSchema={hubSchema}
+>
+  <Navbar />
+  <main>
+    <section class="hub-hero">
+      <div class="scene-shell">
+        <nav class="hub-crumbs" aria-label="Ruta">
+          <a href="/#proyectos">Proyectos</a>
+          <span aria-hidden="true">/</span>
+          <span>Maquetados comerciales</span>
+        </nav>
+        <div class="hub-hero-row">
+          <div>
+            <h1>Cinco maquetados reales, pensados para vender en cada giro.</h1>
+            <p class="hub-lead">
+              Cada demo tiene su propia identidad visual, estructura de conversión e interacción real
+              (selector de citas, menú QR o cotizador), lista para adaptarse a tu negocio en México.
+            </p>
+          </div>
+          <div class="hub-actions">
+            <a href="/#contacto" class="btn-cobalt">Cotizar un sitio así</a>
+            <a href="/precios/" class="btn-ink-outline">Ver paquetes y costos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene-band">
+      <div class="scene-shell">
+        <div class="demos-grid">
+          {
+            maquetados.map((demo, idx) => (
+              <article class={`demo-card ${idx === 0 ? 'demo-card--wide' : ''}`}>
+                <a href={demo.url} class="demo-media-link" aria-label={`Abrir demo ${demo.businessName}`}>
+                  <img
+                    src={demo.image}
+                    alt={demo.imageAlt}
+                    loading={idx < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </a>
+                <div class="demo-body">
+                  <div class="demo-top">
+                    <span class="demo-vertical">{demo.vertical}</span>
+                    <div class="demo-swatches" aria-label="Paleta del diseño">
+                      {demo.palette.map((hex) => (
+                        <span class="swatch" style={`background:${hex};`} title={hex} />
+                      ))}
+                    </div>
+                  </div>
+                  <div class="demo-titles">
+                    <h2>{demo.businessName}</h2>
+                    <span class="demo-loc">{demo.location} · {demo.styleName}</span>
+                  </div>
+                  <p class="demo-summary">{demo.summary}</p>
+                  <ul class="demo-highlights">
+                    {demo.highlights.map((h) => (
+                      <li>{h}</li>
+                    ))}
+                  </ul>
+                  <div class="demo-foot">
+                    <a href={demo.url} class="btn-cobalt">Abrir demo interactiva</a>
+                    <a href="/#contacto" class="btn-link-plain">Cotizar este giro</a>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .hub-hero {
+    background: var(--c-dark);
+    padding: clamp(114px, 13vw, 152px) 0 clamp(40px, 5vw, 64px);
+  }
+
+  .hub-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--c-muted);
+    margin-bottom: 14px;
+  }
+
+  .hub-crumbs a {
+    color: var(--c-on-dark);
+    text-decoration: none;
+  }
+
+  .hub-hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 36px;
+  }
+
+  .hub-hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    max-width: 19ch;
+    line-height: 1.05;
+  }
+
+  .hub-lead {
+    margin: 0;
+    color: var(--c-muted);
+    max-width: 58ch;
+  }
+
+  .hub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .demos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .demo-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-frame);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .demo-card--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .demo-media-link {
+    display: block;
+    background: #0d131c;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+
+  .demo-card--wide .demo-media-link {
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+
+  .demo-media-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 280ms var(--cb-ease);
+  }
+
+  .demo-card:hover .demo-media-link img {
+    transform: scale(1.02);
+  }
+
+  .demo-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .demo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .demo-vertical {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    color: var(--c-on-dark);
+  }
+
+  .demo-swatches {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .demo-titles h2 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+  }
+
+  .demo-loc {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--c-muted);
+  }
+
+  .demo-summary {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: 0.94rem;
+  }
+
+  .demo-highlights {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 5px;
+    color: var(--c-ink);
+    font-size: 0.88rem;
+  }
+
+  .demo-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  @media (max-width: 960px) {
+    .demos-grid,
+    .demo-card--wide {
+      grid-template-columns: 1fr;
+    }
+
+    .demo-card--wide .demo-media-link {
+      min-height: 220px;
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  ogImage?: string;
+  themeColor?: string;
+  fontsHref: string;
+  demoLabel: string;
+  businessName: string;
+  barTone?: 'dark' | 'light';
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = 'https://raulmenesesdev.com/og-cover.png',
+  themeColor = '#101823',
+  fontsHref,
+  demoLabel,
+  businessName,
+  barTone = 'dark',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="icon"
+      href="https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public//main/Raul-Meneses/logos-meta/logo_p.ico"
+      type="image/x-icon"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={fontsHref} rel="stylesheet" />
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      var savedConsent = null;
+      try {
+        savedConsent = localStorage.getItem('rm_cookie_consent');
+      } catch (e) {}
+      var grantedState = savedConsent === 'accepted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: grantedState,
+        ad_user_data: grantedState,
+        ad_personalization: grantedState,
+        analytics_storage: grantedState,
+        wait_for_update: 500,
+      });
+      gtag('js', new Date());
+    </script>
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-MG53CX6Q"
+    ></script>
+  </head>
+  <body>
+    <div class={`rm-demo-bar rm-demo-bar--${barTone}`} role="region" aria-label="Barra de portafolio">
+      <div class="rm-demo-bar-inner">
+        <div class="rm-demo-bar-meta">
+          <a href="/Proyectos/maquetados/" class="rm-demo-back">← Maquetados</a>
+          <span class="rm-demo-sep" aria-hidden="true">·</span>
+          <span class="rm-demo-tag">{demoLabel}</span>
+          <strong class="rm-demo-biz">{businessName}</strong>
+        </div>
+        <a href="/#contacto" class="rm-demo-cta">Quiero un sitio así</a>
+      </div>
+    </div>
+
+    <slot />
+
+    <style>
+      .rm-demo-bar {
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 13px;
+        line-height: 1.3;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+        position: relative;
+        z-index: 60;
+      }
+
+      .rm-demo-bar--dark {
+        background: #101823;
+        color: #eef2fb;
+      }
+
+      .rm-demo-bar--light {
+        background: #f5f2ee;
+        color: #1c222d;
+      }
+
+      .rm-demo-bar-inner {
+        width: min(1320px, 100%);
+        margin: 0 auto;
+        padding: 9px clamp(16px, 4vw, 48px);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+      }
+
+      .rm-demo-bar-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .rm-demo-back {
+        color: inherit;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .rm-demo-back:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .rm-demo-sep {
+        opacity: 0.45;
+      }
+
+      .rm-demo-tag {
+        opacity: 0.72;
+      }
+
+      .rm-demo-biz {
+        font-weight: 600;
+      }
+
+      .rm-demo-cta {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border-radius: 5px;
+        background: #304eb7;
+        color: #fbfcff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 12.5px;
+        white-space: nowrap;
+      }
+
+      .rm-demo-cta:hover {
+        background: #3b5dd1;
+      }
+    </style>
+  </body>
+</html>

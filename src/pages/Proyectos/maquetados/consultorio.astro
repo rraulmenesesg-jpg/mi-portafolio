@@ -1,0 +1,640 @@
+---
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+
+const specialties = [
+  {
+    id: 'valoracion',
+    title: 'Diagnóstico y Limpieza Ultrasónica',
+    doctor: 'Dra. Sofía Mendoza',
+    duration: '45 min',
+    price: '$750 MXN',
+    desc: 'Revisión digital con cámara intraoral, profilaxis sin dolor y plan de tratamiento por escrito.',
+  },
+  {
+    id: 'ortodoncia',
+    title: 'Ortodoncia Invisible & Alineadores',
+    doctor: 'Dr. Andrés Herrera',
+    duration: '40 min valoración',
+    price: 'Desde $1,800 / mes',
+    desc: 'Escaneo 3D sin moldes de pasta tradicionales y simulación digital de avance por quincena.',
+  },
+  {
+    id: 'estetica-dental',
+    title: 'Resinas Estéticas y Blanqueamiento',
+    doctor: 'Dra. Sofía Mendoza',
+    duration: '60 min',
+    price: '$2,400 MXN',
+    desc: 'Tonalidad natural sin sensibilidad posterior y sellado protector para esmalte.',
+  },
+  {
+    id: 'medicina-general',
+    title: 'Consulta Médica Preventiva & Check-Up',
+    doctor: 'Dr. Carlos Ibarra',
+    duration: '40 min',
+    price: '$850 MXN',
+    desc: 'Historia clínica completa, interpretación de laboratorio y receta electrónica.',
+  },
+];
+---
+
+<DemoLayout
+  title="Clínica Alba — Consultorio Dental y Médico | Demo Maquetado"
+  description="Maquetado comercial médico y dental con estética Screenhawk Greenwater, especialidades claras, guía de primera visita y solicitud de valoración."
+  canonical="https://raulmenesesdev.com/Proyectos/maquetados/consultorio/"
+  ogImage="https://raulmenesesdev.com/assets/demos/consultorio-hero.jpg"
+  themeColor="#0B2340"
+  fontsHref="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap"
+  demoLabel="Demo · Consultorio"
+  businessName="Clínica Alba"
+  barTone="dark"
+>
+  <div class="gw-page">
+    <header class="gw-header">
+      <div class="gw-shell gw-header-row">
+        <a href="#inicio" class="gw-brand">Clínica Alba</a>
+        <nav class="gw-nav" aria-label="Navegación clínica">
+          <a href="#especialidades">Especialidades</a>
+          <a href="#primera-visita">Primera visita</a>
+          <a href="#valoracion">Agendar</a>
+        </nav>
+        <a href="#valoracion" class="gw-btn-apricot">Solicitar valoración</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="gw-hero">
+        <div class="gw-shell gw-hero-grid">
+          <div class="gw-hero-copy">
+            <span class="gw-eyebrow">Colonia Del Valle · CDMX · Cédulas verificables</span>
+            <h1>Atención dental y médica sin prisas, con presupuesto claro desde la primera cita.</h1>
+            <p>
+              Explicamos cada procedimiento antes de empezar, sin cargos sorpresa ni filas en sala
+              de espera.
+            </p>
+            <div class="gw-hero-cta">
+              <a href="#valoracion" class="gw-btn-apricot">Apartar primera consulta</a>
+              <a href="#especialidades" class="gw-btn-outline">Ver especialidades</a>
+            </div>
+          </div>
+
+          <figure class="gw-hero-media">
+            <img
+              src="/assets/demos/consultorio-hero.jpg"
+              alt="Consultorio dental contemporáneo con luz natural y escritorio de nogal"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="especialidades" class="gw-mist-band">
+        <div class="gw-shell">
+          <div class="gw-section-head">
+            <span class="gw-eyebrow gw-eyebrow--dark">Tratamientos principales</span>
+            <h2>Qué atendemos en clínica</h2>
+          </div>
+
+          <div class="gw-spec-grid">
+            {
+              specialties.map((s) => (
+                <article class="gw-spec-card">
+                  <div class="gw-spec-top">
+                    <span>{s.duration}</span>
+                    <strong>{s.price}</strong>
+                  </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                  <div class="gw-spec-foot">
+                    <span>{s.doctor}</span>
+                    <button
+                      type="button"
+                      class="gw-select-btn"
+                      data-choose-spec={s.title}
+                    >
+                      Elegir esta consulta
+                    </button>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="primera-visita" class="gw-steps-band">
+        <div class="gw-shell gw-steps-grid">
+          <div>
+            <span class="gw-eyebrow">Tu primera visita</span>
+            <h2>Qué ocurre durante los primeros 45 minutos</h2>
+            <p class="gw-muted-light">
+              Pensado para pacientes que buscan claridad antes de iniciar cualquier tratamiento.
+            </p>
+          </div>
+          <ol class="gw-steps-list">
+            <li>
+              <strong>01 · Escucha e historial</strong>
+              <span>Revisamos molestias previas, medicamentos y estudios que ya tengas.</span>
+            </li>
+            <li>
+              <strong>02 · Diagnóstico visible</strong>
+              <span>Te mostramos en pantalla qué vemos exactamente y qué opciones existen.</span>
+            </li>
+            <li>
+              <strong>03 · Plan por escrito</strong>
+              <span>Te llevas el costo total y número de sesiones antes de decidir.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="valoracion" class="gw-mist-band">
+        <div class="gw-shell gw-form-grid">
+          <div>
+            <span class="gw-eyebrow gw-eyebrow--dark">Agenda clínica</span>
+            <h2>Solicita tu horario de valoración</h2>
+            <p class="gw-muted-dark">
+              Puedes seleccionar una especialidad arriba o elegirla aquí. Confirmamos disponibilidad
+              en menos de 2 horas hábiles.
+            </p>
+            <dl class="gw-meta-list">
+              <div>
+                <dt>Ubicación</dt>
+                <dd>Gabriel Mancera 812, Col. Del Valle, Benito Juárez</dd>
+              </div>
+              <div>
+                <dt>Facturación y seguros</dt>
+                <dd>Emitimos CFDI de honorarios médicos el mismo día.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="gw-form" id="clinic-form">
+            <div class="gw-field">
+              <label for="clinic-spec">Especialidad</label>
+              <select id="clinic-spec">
+                {specialties.map((s) => <option value={s.title}>{s.title} ({s.price})</option>)}
+              </select>
+            </div>
+            <div class="gw-field-row">
+              <div class="gw-field">
+                <label for="clinic-shift">Turno preferido</label>
+                <select id="clinic-shift">
+                  <option>Mañana (09:00 – 13:00 h)</option>
+                  <option>Tarde (16:00 – 19:30 h)</option>
+                  <option>Sábado (09:00 – 14:00 h)</option>
+                </select>
+              </div>
+              <div class="gw-field">
+                <label for="clinic-phone">Teléfono / WhatsApp</label>
+                <input id="clinic-phone" type="tel" placeholder="+52 55 0000 0000" required />
+              </div>
+            </div>
+            <div class="gw-field">
+              <label for="clinic-patient">Nombre del paciente</label>
+              <input id="clinic-patient" type="text" placeholder="Ej. Mariana Ortega" required minlength="2" />
+            </div>
+            <div id="clinic-status" class="gw-status" role="status" aria-live="polite"></div>
+            <button type="submit" class="gw-btn-tide">Solicitar cita (demo)</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="gw-footer">
+      <div class="gw-shell gw-footer-row">
+        <strong>Clínica Alba · Del Valle, CDMX</strong>
+        <span>Demo comercial diseñada por Raúl Meneses · <a href="/#contacto">Cotizar web para consultorio</a></span>
+      </div>
+    </footer>
+  </div>
+</DemoLayout>
+
+<script>
+  const specSelect = document.getElementById('clinic-spec') as HTMLSelectElement | null;
+  const shiftSelect = document.getElementById('clinic-shift') as HTMLSelectElement | null;
+  const patientInput = document.getElementById('clinic-patient') as HTMLInputElement | null;
+  const statusEl = document.getElementById('clinic-status');
+  const form = document.getElementById('clinic-form') as HTMLFormElement | null;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-choose-spec]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetSpec = btn.dataset.chooseSpec || '';
+      if (specSelect) {
+        specSelect.value = targetSpec;
+      }
+      document.getElementById('valoracion')?.scrollIntoView({ behavior: 'smooth' });
+      patientInput?.focus();
+    });
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!statusEl || !specSelect || !shiftSelect || !patientInput) return;
+    const name = patientInput.value.trim();
+    if (name.length < 2) return;
+    statusEl.textContent = `Pre-registro listo (demo): ${name} · ${specSelect.value} · ${shiftSelect.value}.`;
+    statusEl.classList.add('is-visible');
+  });
+</script>
+
+<style>
+  :root {
+    --gw-tide: #0b2340;
+    --gw-tide-deep: #07192e;
+    --gw-apricot: #ffb46a;
+    --gw-mist: #e4ecf2;
+    --gw-paper: #f6f9fb;
+    --gw-line: #c7d5e0;
+    --gw-muted: rgba(11, 35, 64, 0.72);
+    --gw-display: 'Fraunces', Georgia, serif;
+    --gw-text: 'Instrument Sans', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--gw-tide);
+    color: #f4f7fa;
+    font-family: var(--gw-text);
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--gw-display);
+    font-weight: 500;
+  }
+
+  .gw-shell {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+
+  .gw-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .gw-header-row {
+    padding-block: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .gw-brand {
+    font-family: var(--gw-display);
+    font-size: 1.35rem;
+    color: var(--gw-apricot);
+    text-decoration: none;
+  }
+
+  .gw-nav {
+    display: flex;
+    gap: 24px;
+  }
+
+  .gw-nav a {
+    color: #dbe5ee;
+    text-decoration: none;
+    font-size: 0.94rem;
+  }
+
+  .gw-btn-apricot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--gw-apricot);
+    color: var(--gw-tide);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  .gw-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #f4f7fa;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.92rem;
+  }
+
+  .gw-btn-tide {
+    border: 0;
+    border-radius: 999px;
+    background: var(--gw-tide);
+    color: #ffffff;
+    padding: 12px 22px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .gw-hero {
+    padding: clamp(44px, 7vw, 84px) 0;
+  }
+
+  .gw-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 56px);
+    align-items: center;
+  }
+
+  .gw-eyebrow {
+    display: inline-block;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    color: var(--gw-apricot);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .gw-eyebrow--dark {
+    color: #164679;
+  }
+
+  .gw-hero h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 4.1vw, 3.35rem);
+    line-height: 1.08;
+    color: #ffffff;
+  }
+
+  .gw-hero p {
+    margin: 0 0 26px;
+    color: #cfdce8;
+    max-width: 48ch;
+  }
+
+  .gw-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .gw-hero-media {
+    margin: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .gw-hero-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gw-mist-band {
+    background: var(--gw-mist);
+    color: var(--gw-tide);
+    padding: clamp(52px, 6vw, 80px) 0;
+  }
+
+  .gw-section-head {
+    margin-bottom: 28px;
+  }
+
+  .gw-section-head h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.45rem);
+  }
+
+  .gw-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .gw-spec-card {
+    background: var(--gw-paper);
+    border: 1px solid var(--gw-line);
+    border-radius: 6px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gw-spec-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--gw-muted);
+  }
+
+  .gw-spec-top strong {
+    color: var(--gw-tide);
+  }
+
+  .gw-spec-card h3 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .gw-spec-card p {
+    margin: 0;
+    color: var(--gw-muted);
+    font-size: 0.94rem;
+  }
+
+  .gw-spec-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--gw-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.86rem;
+    color: var(--gw-muted);
+  }
+
+  .gw-select-btn {
+    border: 1px solid var(--gw-tide);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--gw-tide);
+    padding: 6px 12px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .gw-select-btn:hover {
+    background: var(--gw-tide);
+    color: #ffffff;
+  }
+
+  .gw-steps-band {
+    background: var(--gw-tide-deep);
+    padding: clamp(52px, 6vw, 80px) 0;
+  }
+
+  .gw-steps-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .gw-steps-grid h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+  }
+
+  .gw-muted-light {
+    color: #c2d2e1;
+    margin: 0;
+  }
+
+  .gw-muted-dark {
+    color: var(--gw-muted);
+    margin: 0 0 22px;
+  }
+
+  .gw-steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .gw-steps-list li {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 16px 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .gw-steps-list strong {
+    color: var(--gw-apricot);
+  }
+
+  .gw-steps-list span {
+    color: #d6e2ed;
+    font-size: 0.94rem;
+  }
+
+  .gw-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 36px;
+    align-items: start;
+  }
+
+  .gw-form-grid h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+  }
+
+  .gw-meta-list {
+    margin: 0;
+    border-bottom: 1px solid var(--gw-line);
+  }
+
+  .gw-meta-list > div {
+    border-top: 1px solid var(--gw-line);
+    padding: 12px 0;
+  }
+
+  .gw-meta-list dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #164679;
+  }
+
+  .gw-meta-list dd {
+    margin: 3px 0 0;
+  }
+
+  .gw-form {
+    background: var(--gw-paper);
+    border: 1px solid var(--gw-line);
+    border-radius: 6px;
+    padding: 24px;
+    display: grid;
+    gap: 16px;
+  }
+
+  .gw-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .gw-field label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .gw-field input,
+  .gw-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--gw-line);
+    background: #ffffff;
+    color: var(--gw-tide);
+    font-family: var(--gw-text);
+    font-size: 0.94rem;
+  }
+
+  .gw-status {
+    display: none;
+    padding: 11px 14px;
+    border-radius: 6px;
+    background: #d8ece8;
+    color: var(--gw-tide);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  .gw-status.is-visible {
+    display: block;
+  }
+
+  .gw-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 24px 0;
+    font-size: 0.86rem;
+    color: #c2d2e1;
+  }
+
+  .gw-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .gw-footer a {
+    color: var(--gw-apricot);
+  }
+
+  @media (max-width: 900px) {
+    .gw-hero-grid,
+    .gw-spec-grid,
+    .gw-steps-grid,
+    .gw-form-grid,
+    .gw-field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
