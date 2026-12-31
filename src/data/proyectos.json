@@ -25,7 +25,7 @@
     "id": "calculadora-basica",
     "titulo": "Calculadora Científica Interactiva",
     "descripcion": "Calculadora científica en TypeScript con parser propio (shunting-yard), modos DEG/RAD/GRAD, trigonometría, logaritmos, memoria, atajos de teclado y cinta de historial reutilizable.",
-    "imagen": "https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public//main/Raul-Meneses/index/calculadorabeta.png",
+    "imagen": "https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public//main/Raul-Meneses/index/calculadora_web.webp",
     "alt": "Calculadora Científica TypeScript",
     "badge": {
       "texto": "TypeScript | Astro | Parser",
@@ -91,7 +91,7 @@
     "id": "academia-baile",
     "titulo": "Academia de Baile",
     "descripcion": "Un sitio web publicitario con gestión de personal, contacto directo con redes sociales, conectado con base de datos con un login, también la gestión de una agenda personalizada por el rol del personal (en desarrollo).",
-    "imagen": "https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public//main/Raul-Meneses/index/academiabaile.png",
+    "imagen": "https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public//main/Raul-Meneses/index/aca_baile.webp",
     "alt": "Academia de Baile",
     "badge": {
       "texto": "HTML | CSS | Bootstrap | JS",
@@ -135,7 +135,7 @@
     "id": "menu-qr-tacos",
     "titulo": "Tacos \"Los Pepes\"",
     "descripcion": "Proyecto para una taquería con opción de menú digital y contacto directo para WhatsApp y transferencias.",
-    "imagen": "https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public//main/Raul-Meneses/index/QR-tacos.png",
+    "imagen": "https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public//main/Raul-Meneses/index/tacos_QR.webp",
     "alt": "Tacos Los Pepes QR",
     "badge": {
       "texto": "HTML | CSS | QR",
